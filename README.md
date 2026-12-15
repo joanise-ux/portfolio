@@ -1,23 +1,23 @@
 # Portfolio — Joanna Żuczkowska
 
-Two portfolios live in this repo, each in its own place, built together by
+Three portfolios live in this repo, each in its own place, built together by
 Vite and published by Netlify from `main`.
 
 | Where | What | Address |
 | --- | --- | --- |
-| `index.html`, `src/`, `design/v2/` | The portfolio: project orbit and list, Nuri, case studies, About, Kontakt, PL/EN | `/` |
+| `portfolio-v2/index.html`, `src/`, `design/v2/` | The orbit portfolio: project orbit and list, Nuri, case studies, About, Kontakt, PL/EN | `/portfolio-v2/` |
 | `portfolio-pulpit/` | The earlier desktop portfolio (NEON OS), whole in one folder — see its own README | `/portfolio-pulpit/` |
-| `portfolio-v3/` | The new portfolio (React + TypeScript + Tailwind, from Figma Make) — its own project, built by the root `npm run build` into `dist/portfolio-v3/`. `cd portfolio-v3 && npm install && npm run dev` | `/portfolio-v3/` |
+| `portfolio-v3/` | The new portfolio (React + TypeScript + Tailwind, from Figma Make) — its own project, the home page, built by the root `npm run build` into the root of `dist/`. `cd portfolio-v3 && npm install && npm run dev` | `/` |
 
 `public/assets/` holds the files both use (screenshots; the CV is off the site until the new one is ready).
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321
-npm run build    # -> dist/
+npm run dev      # http://localhost:4321/portfolio-v2/ and /portfolio-pulpit/
+npm run build    # -> dist/ (all three, portfolio-v3 at the root)
 ```
 
-## The portfolio (`src/`)
+## The orbit portfolio (`src/`, at `/portfolio-v2/`)
 
 Plain JavaScript with three.js and GSAP; no framework.
 
@@ -40,4 +40,4 @@ Where to change things:
 - **Motion tuning panel** — add `?panel` to the address.
 
 The home page is `noindex` until real projects replace the placeholder ones
-(see the `robots` meta tag in `index.html`).
+(see the `robots` meta tag in `portfolio-v2/index.html`).
