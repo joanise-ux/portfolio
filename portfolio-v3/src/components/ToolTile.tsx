@@ -1,33 +1,22 @@
-import type { ReactNode } from "react";
-import { Brush, Hash, Scissors, Sparkles } from "lucide-react";
-import { siClaude, siClaudecode, siFigma, siHtml5, siSupabase, siVercel, type SimpleIcon } from "simple-icons";
-
-const si = (i: SimpleIcon) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="#C46A6A" aria-hidden="true"><path d={i.path} /></svg>
-);
-const lu = { size: 18, color: "#C46A6A", strokeWidth: 1.5, "aria-hidden": true } as const;
-const letters = (s: string) => (
-  <span aria-hidden="true" className="flex size-[18px] items-center justify-center border border-accent font-sans text-[8px] font-light leading-none text-accent">{s}</span>
-);
-const icons: Record<string, ReactNode> = {
-  Figma: si(siFigma),
-  "Figma Make": <Sparkles {...lu} />,
-  "Claude Design": si(siClaude),
-  "Claude Code": si(siClaudecode),
-  Illustrator: letters("Ai"),
-  Photoshop: letters("Ps"),
-  CapCut: <Scissors {...lu} />,
-  Slack: <Hash {...lu} />,
-  Procreate: <Brush {...lu} />,
-  "HTML / CSS": si(siHtml5),
-  "Supabase / SQL": si(siSupabase),
-  Vercel: si(siVercel),
+/* Tool tile (Figma: Kafelek narzędzia): the icon in a wine square, then the name */
+const icon: Record<string, string> = {
+  Figma: "figma", "Figma Make": "figma-make", Procreate: "procreate", CapCut: "capcut",
+  "Claude Design": "claude-design", "Claude Code": "claude-code", "HTML / CSS": "html-css",
+  "Supabase / SQL": "supabase-sql", Vercel: "vercel", Slack: "slack",
 };
+const letters: Record<string, string> = { Illustrator: "Ai", Photoshop: "Ps" };
+
 export default function ToolTile({ name }: { name: string }) {
   return (
-    <li className="h-[48px] md:h-[44px] bg-panel border border-ink/10 hover:border-accent transition-colors flex items-center gap-3 px-3">
-      <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine/80 md:size-7">{icons[name]}</span>
-      <span className="font-sans uppercase text-[10px] tracking-[0.05em] md:whitespace-nowrap text-ink">{name}</span>
+    <li className="h-[52px] bg-panel border bl hover:border-accent transition-colors flex items-center gap-2 px-2 md:gap-3 md:px-3">
+      <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine" aria-hidden>
+        {letters[name] ? (
+          <span className="flex size-[18px] items-center justify-center border border-accent text-[8px] leading-none text-accent">{letters[name]}</span>
+        ) : (
+          <img src={`${import.meta.env.BASE_URL}figma/icons/${icon[name]}.svg`} alt="" width={18} height={18} />
+        )}
+      </span>
+      <span className="font-sans uppercase text-[10.5px] tracking-[0.03em] md:text-xs md:tracking-[0.05em] leading-[1.4] text-ink whitespace-nowrap">{name}</span>
     </li>
   );
 }

@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Globe, Mail, MapPin } from "lucide-react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { copy, projects, slots, type Lang } from "./content";
 import Nav from "./components/Nav";
 import GraphicSlot from "./components/GraphicSlot";
@@ -11,63 +10,70 @@ import { Flower } from "./components/Flower";
 function Rich({ s }: { s: string }) {
   return <>{s.split("**").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>))}</>;
 }
-/* the framed column every section after the hero sits in */
-const frame = "mx-auto max-w-[1046px] px-4 md:px-10";
+/* The Figma file (Desktop – 1440, Mobile – 390): a 1200 px column of framed panels, 16 px from the edges on phones */
+const frame = "mx-auto max-w-[1280px] px-4 md:px-10";
 const Star = () => <span aria-hidden className="text-accent">✦</span>;
 const head = "label text-ink flex items-center gap-3";
+const fig = (f: string) => `${import.meta.env.BASE_URL}figma/${f}`;
+const Icon = ({ f, size = 18, className = "" }: { f: string; size?: number; className?: string }) => (
+  <img src={fig(`icons/${f}.svg`)} alt="" aria-hidden width={size} height={size} className={`shrink-0 ${className}`} />
+);
+/* mobile hero is drawn at 390 px wide and scales with the screen */
+const m = (px: number) => `${(px / 3.9).toFixed(3)}vw`;
 
 function Hero({ lang }: { lang: Lang }) {
-  const g = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(min-width:1024px)").matches) return;
-    const on = () => { if (g.current) g.current.style.transform = `translateY(${Math.min(scrollY, 800) * 0.08}px)`; };
-    addEventListener("scroll", on, { passive: true });
-    return () => removeEventListener("scroll", on);
-  }, []);
   const h = copy.hero;
-  const tagline = <p className="font-sans uppercase font-light text-lg md:text-[26px] leading-[1.35] tracking-[0.06em] md:max-w-[19ch]">{h.tagline[lang]}</p>;
-  const cta = <a href="#/#projekty" className="pill gap-3 self-start">{h.cta[lang]} <Star /></a>;
-  const sign = <p className="font-script text-accent text-4xl md:text-5xl leading-none pl-2" aria-hidden>{copy.name}</p>;
-  const bio = <p className="text-sm text-mute leading-relaxed max-w-[30ch]">{h.bio[lang]}</p>;
+  const portrait = <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-fill" />;
   const loc = (
     <div className="flex items-center gap-4">
-      <p className="label text-mute text-right leading-loose">{h.loc[lang]}</p>
-      <span className="size-12 rounded-full border border-ink/40 flex items-center justify-center"><Globe size={22} strokeWidth={1.2} aria-hidden /></span>
+      <p className="label text-mute">{h.loc[lang]}</p>
+      <span className="size-12 rounded-full border border-ink flex items-center justify-center"><Icon f="globe" size={22} /></span>
     </div>
   );
   return (
-    <section className="relative overflow-clip md:h-[clamp(600px,58vw,760px)]">
-      <div className="glow absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[140vw] md:w-auto md:h-[120%] z-0" aria-hidden />
-      <div className={`${frame} relative h-full pt-5 md:pt-6 flex flex-col`}>
-        <div className="flex justify-between label text-mute relative z-[1]">
+    <section className="relative overflow-clip">
+      {/* ---------- desktop (Figma: Hero, 1440 × 836) ---------- */}
+      <div className="max-md:hidden relative h-[clamp(640px,58vw,836px)]">
+        <div className="glow absolute left-1/2 top-[-40px] -translate-x-1/2 size-[1000px]" aria-hidden />
+        <Flower size={456} rotate={140} className="absolute top-[102px] left-[calc(50%+258px)]" style={{ opacity: 0.13, filter: "none" }} />
+        <div className={`${frame} relative h-full`}>
+          <div className="relative h-full">
+            <div className="flex justify-between label text-mute pt-6 relative z-[1]">
+              <span>{h.role[lang]}</span><span>{h.corner[lang]}</span>
+            </div>
+            <h1 className="absolute left-[4.75%] right-[4.75%] top-[56px] z-[1]">
+              <img src={fig("portfolio-word.svg")} alt={h.word[lang]} width={1086} height={449} className="fade-up block w-full h-auto" />
+            </h1>
+            {/* portrait in front of the word, anchored to the bottom (588 × 755) */}
+            <div className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[90.3%] aspect-[588/755] z-[2] fade-up-2">{portrait}</div>
+            <div className="absolute inset-x-[-40px] bottom-0 h-[130px] bg-gradient-to-b from-transparent to-bg z-[3]" aria-hidden />
+            <div className="absolute left-[5.6%] top-[64.1%] w-[330px] flex flex-col gap-6 z-[4]">
+              <p className="font-sans uppercase text-[26px] leading-[1.35] tracking-[0.06em]">{h.tagline[lang]}</p>
+              <a href="#/#projekty" className="pill gap-3 self-start">{h.cta[lang]} <Star /></a>
+            </div>
+            <p className="absolute left-[76.7%] top-[71.65%] w-[260px] text-sm leading-[1.6] text-mute z-[4]">{h.bio[lang]}</p>
+            <div className="absolute left-[76.7%] bottom-[53px] z-[4]">{loc}</div>
+          </div>
+        </div>
+        <Flower size={380} rotate={24} className="absolute right-[-211px] top-[63.5%] z-[4]" />
+      </div>
+
+      {/* ---------- phone (Figma: Hero, 390 × 626) ---------- */}
+      <div className="md:hidden relative" style={{ height: m(626) }}>
+        <div className="glow absolute rounded-full" style={{ left: m(-85), top: m(120), width: m(560), height: m(560) }} aria-hidden />
+        <div className="absolute flex justify-between label text-mute" style={{ left: m(16), right: m(16), top: m(20) }}>
           <span>{h.role[lang]}</span><span>{h.corner[lang]}</span>
         </div>
-        <h1 className="fade-up w-full relative z-[1] mt-3">
-          <span className="word"><span>{h.word[lang]}</span></span>
+        <h1 className="absolute" style={{ left: m(21), top: m(50), width: m(348) }}>
+          <img src={fig("portfolio-word-mobile.svg")} alt={h.word[lang]} width={348} height={193} className="fade-up block w-full h-auto" />
         </h1>
-
-        {/* portrait, in front of the word: under it on phones, anchored to the bottom on wider screens */}
-        <div className="relative z-[2] mx-auto -mt-[42vw] w-[78vw] aspect-[1790/2240] md:absolute md:left-1/2 md:bottom-0 md:mt-0 md:w-auto md:h-[104%] md:-translate-x-1/2">
-          <div ref={g} className="h-full w-full fade-up-2 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] md:[mask-image:linear-gradient(to_bottom,#000_88%,transparent)]">
-            <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-contain object-bottom" />
-          </div>
-          {/* phone: the bio lies over the left of the portrait, the flower beside it */}
-          <p className="md:hidden absolute z-[3] -left-[3vw] bottom-[9%] w-[44vw] text-sm text-ink/80 leading-relaxed [text-shadow:0_1px_8px_#0e0b0b]">{h.bio[lang]}</p>
-          <Flower size={240} rotate={-20} tiltY={-18} className="md:hidden absolute z-[3] -right-[36vw] top-[43%]" />
-        </div>
-
-        {/* phone: signature over the bottom of the portrait, then the tagline */}
-        <div className="md:hidden relative z-[3] -mt-8 pb-10 flex flex-col gap-5">
-          {sign}{tagline}
-        </div>
-
-        {/* desktop: text either side of the portrait */}
-        <div className="max-md:hidden absolute inset-x-10 bottom-12 top-[64%] z-[3] flex justify-between pointer-events-none">
-          <div className="flex flex-col gap-6 pointer-events-auto">{tagline}{cta}</div>
-          <div className="flex flex-col justify-between items-end gap-6 pt-10 pointer-events-auto">{bio}{loc}</div>
-        </div>
+        <div className="absolute fade-up-2" style={{ left: m(42), top: m(127), width: m(282), height: m(363) }}>{portrait}</div>
+        <div className="absolute inset-x-0 bg-gradient-to-b from-transparent to-bg" style={{ top: m(400), height: m(90) }} aria-hidden />
+        <p className="absolute text-sm leading-[1.6] text-mute" style={{ left: m(25), top: m(318), width: m(158) }}>{h.bio[lang]}</p>
+        <Flower size={274} rotate={24} className="absolute" style={{ left: m(239), top: m(211), width: m(274), height: m(274), opacity: 0.67 }} />
+        <p className="absolute font-script text-accent leading-none whitespace-nowrap" style={{ left: m(15), top: m(462), fontSize: m(38) }} aria-hidden>{copy.name}</p>
+        <p className="absolute font-sans uppercase leading-[1.35] tracking-[0.06em]" style={{ left: m(16), right: m(16), top: m(517), fontSize: m(20) }}>{h.tagline[lang]}</p>
       </div>
-      <Flower size={330} rotate={24} tiltY={-28} className="absolute -right-36 top-[56%] z-[2] max-md:hidden" />
     </section>
   );
 }
@@ -78,11 +84,11 @@ function Projects({ lang }: { lang: Lang }) {
   const [f, setF] = useState("featured");
   const list = !all ? projects.slice(0, 3) : f === "featured" ? projects : projects.filter((p) => p.cat.includes(f as never));
   return (
-    <section id="projekty" className="panel">
-      <div className="px-5 md:px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b bl">
+    <section id="projekty" className="panel relative">
+      <div className="p-5 md:px-6 flex flex-col items-start md:flex-row md:items-center md:justify-between gap-3 border-b bl">
         <h2 className={head}>{all ? c.title[lang] : c.selected[lang]} <Star /></h2>
         <button onClick={() => { setAll(!all); setF("featured"); }} className="label text-mute hover:text-ink flex items-center gap-3">
-          {all ? c.less[lang] : c.all[lang]} <ArrowRight size={18} strokeWidth={1.2} aria-hidden />
+          {all ? c.less[lang] : c.all[lang]} <Icon f="arrow" />
         </button>
       </div>
       {all && (
@@ -101,41 +107,68 @@ function Projects({ lang }: { lang: Lang }) {
   );
 }
 
+function Steps({ lang }: { lang: Lang }) {
+  return (
+    <ol className="flex flex-col gap-5">
+      {copy.tools.steps.map((s) => (
+        <li key={s.n} className="flex gap-5">
+          <span className="font-serif text-[30px] leading-none text-mute w-9 shrink-0">{s.n}</span>
+          <div>
+            <h3 className="font-sans uppercase text-sm leading-[1.4] tracking-[0.08em] text-ink">{s.h[lang]}</h3>
+            <p className="mt-1 text-xs leading-[1.6] text-mute md:w-[230px]">{s.d[lang]}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+const Note = ({ lang, className = "", style }: { lang: Lang; className?: string; style?: CSSProperties }) => (
+  <p className={`font-serif italic text-2xl leading-[1.15] text-ink text-right w-[126px] ${className}`} style={style}>{copy.tools.note[lang]}</p>
+);
+
+function Tools({ lang }: { lang: Lang }) {
+  const t = copy.tools;
+  return (
+    <>
+      <ul className="grid grid-cols-2 gap-2">{t.items.map((x) => <ToolTile key={x} name={x} />)}</ul>
+      <p className="label text-mute">{t.more[lang]}</p>
+    </>
+  );
+}
+
 function ProcessTools({ lang }: { lang: Lang }) {
   const t = copy.tools;
   return (
-    <section className="panel relative grid md:grid-cols-12" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
-      <div className="md:col-span-7 relative p-5 md:p-6 md:border-r bl overflow-hidden">
-        <h2 className={head}>{t.process[lang]} <Star /></h2>
-        <div className="mt-6 grid sm:grid-cols-[1fr_auto] gap-8 items-start">
-          <ol className="flex flex-col gap-5">
-            {t.steps.map((s) => (
-              <li key={s.n} className="flex gap-5">
-                <span className="font-serif text-3xl leading-none text-mute w-9 shrink-0">{s.n}</span>
-                <div>
-                  <h3 className="font-sans uppercase text-sm text-ink tracking-[0.08em]">{s.h[lang]}</h3>
-                  <p className="mt-1 text-xs text-mute max-w-[28ch]">{s.d[lang]}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="relative flex flex-col items-end self-end max-sm:-mx-5 max-sm:pr-5 max-sm:pt-4" aria-hidden>
-            {/* phone: a thin curve runs behind the flower */}
-            <svg className="sm:hidden absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path d="M0 72 C 28 62, 30 12, 100 4" fill="none" stroke="rgba(227,199,177,.2)" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="absolute right-6 top-0 size-56 rounded-full glow-soft" />
-            <Flower size={190} rotate={-12} tiltX={18} className="relative self-center sm:self-start sm:-ml-4" />
-            <p className="relative -mt-8 font-serif italic text-2xl md:text-[26px] leading-[1.15] text-ink/90 text-right [text-shadow:0_2px_12px_#0e0b0b]">{t.note[lang].split(" ").map((w, i) => <span key={i} className="block">{w}</span>)}</p>
-          </div>
+    <>
+      {/* desktop: one panel, process (698) | tools (500) */}
+      <section className="max-md:hidden panel relative flex" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
+        <div className="relative w-[58.2%] min-h-[482px] border-r bl p-6">
+          <h2 className={head}>{t.process[lang]} <Star /></h2>
+          <div className="mt-6"><Steps lang={lang} /></div>
+          <Flower size={179} rotate={-70} className="absolute left-[58.9%] top-[161px]" style={{ opacity: 0.79 }} />
+          <Note lang={lang} className="absolute right-5 top-[338px]" />
         </div>
-      </div>
-      <div className="md:col-span-5 p-5 md:p-6 border-t md:border-t-0 bl flex flex-col">
-        <h2 className={head}>{t.title[lang]} <Star /></h2>
-        <ul className="mt-6 grid grid-cols-2 gap-2">{t.items.map((x) => <ToolTile key={x} name={x} />)}</ul>
-        <p className="label text-mute mt-5">{t.more[lang]}</p>
-      </div>
-    </section>
+        <div className="flex-1 p-6 flex flex-col gap-6">
+          <h2 className={head}>{t.title[lang]} <Star /></h2>
+          <Tools lang={lang} />
+        </div>
+      </section>
+
+      {/* phone: two panels */}
+      <section className="md:hidden panel relative overflow-clip" aria-labelledby="proc-m">
+        <div className="p-5 border-b bl"><h2 id="proc-m" className={head}>{t.process[lang]} <Star /></h2></div>
+        <div className="px-5 pt-2 pb-6"><Steps lang={lang} /></div>
+        <div className="relative h-[280px]" aria-hidden>
+          <img src={fig("process-curve.svg")} alt="" width={355} height={174} className="absolute left-0 top-0 w-full h-auto" />
+          <Flower size={179} rotate={-70} className="absolute left-[36%] top-px" style={{ opacity: 0.79 }} />
+          <Note lang={lang} className="absolute right-6 top-[150px]" />
+        </div>
+      </section>
+      <section className="md:hidden panel" aria-labelledby="tools-m">
+        <div className="p-5 border-b bl"><h2 id="tools-m" className={head}>{t.title[lang]} <Star /></h2></div>
+        <div className="px-5 pt-2 pb-5 flex flex-col gap-4"><Tools lang={lang} /></div>
+      </section>
+    </>
   );
 }
 
@@ -143,17 +176,17 @@ function About({ lang }: { lang: Lang }) {
   const a = copy.about;
   return (
     <section id="o-mnie" className="panel">
-      <div className="px-5 md:px-6 py-5 border-b bl"><h2 className={head}>{a.title[lang]} <Star /></h2></div>
-      <div className="grid md:grid-cols-12">
-        <p className="md:col-span-5 p-5 md:p-6 md:border-r bl font-serif text-4xl md:text-[38px] leading-[1.05]"><Rich s={a.headline[lang]} /></p>
-        <div className="md:col-span-4 p-5 md:p-6 md:border-r bl space-y-4 text-sm md:text-xs text-mute border-t md:border-t-0">
-          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-base md:text-sm" : ""}>{p[lang]}</p>)}
+      <div className="p-5 md:px-6 border-b bl"><h2 className={head}>{a.title[lang]} <Star /></h2></div>
+      <div className="flex flex-col md:flex-row">
+        <p className="md:w-[41.7%] p-5 md:p-6 max-md:border-b md:border-r bl font-serif text-[38px] md:text-5xl leading-[1.05]"><Rich s={a.headline[lang]} /></p>
+        <div className="md:flex-1 p-5 md:p-6 max-md:border-b md:border-r bl flex flex-col gap-3.5 md:gap-4">
+          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-base leading-[1.5]" : "text-sm leading-[1.6] text-mute"}>{p[lang]}</p>)}
         </div>
-        <dl className="md:col-span-3 border-t md:border-t-0 bl">
+        <dl className="md:w-[25%]">
           {a.facts.map((f, i) => (
-            <div key={i} className={`px-5 md:px-6 py-4 flex items-baseline gap-4 ${i ? "border-t bl" : ""}`}>
-              <dt className="font-serif text-4xl md:text-[34px] leading-none w-20 md:w-16 shrink-0">{f.n}</dt>
-              <dd className="label text-mute md:text-[10px]">{f.c[lang]}</dd>
+            <div key={i} className={`px-5 md:px-6 py-4 flex items-center gap-4 ${i ? "border-t bl" : ""}`}>
+              <dt className="font-serif text-[40px] leading-none w-20 shrink-0">{f.n}</dt>
+              <dd className="label text-mute md:w-[150px]">{f.c[lang]}</dd>
             </div>
           ))}
         </dl>
@@ -164,29 +197,28 @@ function About({ lang }: { lang: Lang }) {
 
 function Contact({ lang }: { lang: Lang }) {
   const c = copy.contact;
-  const row = "flex items-center gap-3 text-xs md:text-[10px] uppercase tracking-[0.1em] text-mute hover:text-ink";
-  const ic = { size: 18, strokeWidth: 1.2, "aria-hidden": true } as const;
+  const row = "flex items-center gap-4 text-xs leading-[1.3] uppercase tracking-[0.1em] text-mute hover:text-ink";
   return (
-    <section id="kontakt" className="panel grid md:grid-cols-12" aria-labelledby="kont">
-      <div className="md:col-span-4 p-5 md:p-6 md:border-r bl flex flex-col justify-center">
-        <h2 id="kont" className="font-sans uppercase font-light text-2xl md:text-[22px] leading-tight tracking-[0.06em]">
+    <section id="kontakt" className="panel flex flex-col md:flex-row" aria-labelledby="kont">
+      <div className="md:w-[33.3%] px-5 py-7 md:p-8 max-md:border-b md:border-r bl flex flex-col justify-center gap-1">
+        <h2 id="kont" className="font-sans uppercase text-[22px] md:text-[26px] leading-[1.35] tracking-[0.06em]">
           {c.lead[lang]}
-          <span className="block font-script normal-case tracking-normal text-accent text-6xl md:text-[58px] mt-2 font-normal">{c.script[lang]}</span>
+          <span className="block font-script normal-case tracking-normal text-accent text-[58px] md:text-7xl leading-none mt-1">{c.script[lang]}</span>
         </h2>
       </div>
-      <div className="md:col-span-3 p-5 md:p-6 md:border-r bl border-t md:border-t-0 flex flex-col justify-center gap-4">
-        <p className="font-sans uppercase text-sm md:text-xs tracking-[0.08em]">{c.open[lang]}</p>
-        <p className="text-xs text-mute leading-relaxed">{c.text[lang]}</p>
-        <a href={`mailto:${c.email}`} className="pill gap-3 self-start mt-2 whitespace-nowrap md:text-xs md:px-4 md:py-2">{c.send[lang]} <Star /></a>
+      <div className="md:flex-1 px-5 py-6 md:p-8 max-md:border-b md:border-r bl flex flex-col justify-center items-start gap-3.5 md:gap-4">
+        <p className="font-sans uppercase text-sm leading-[1.4] tracking-[0.08em]">{c.open[lang]}</p>
+        <p className="text-xs leading-[1.6] text-mute md:w-[230px]">{c.text[lang]}</p>
+        <a href={`mailto:${c.email}`} className="pill gap-3">{c.send[lang]} <Star /></a>
       </div>
-      <ul className="md:col-span-3 p-5 md:p-6 border-t md:border-t-0 bl flex flex-col justify-center gap-5">
-        <li><a className="flex items-center gap-3 text-sm md:text-[11px] text-mute hover:text-ink break-all" href={`mailto:${c.email}`}><Mail {...ic} />{c.email}</a></li>
-        <li><a className={row} href={c.linkedin} target="_blank" rel="noreferrer"><span aria-hidden className="size-[18px] border border-current flex items-center justify-center text-[9px] font-semibold normal-case">in</span>{c.ln}</a></li>
-        <li className={row}><MapPin {...ic} />{copy.hero.loc[lang]}</li>
+      <ul className="md:flex-1 px-5 py-6 md:p-8 max-md:border-b bl flex flex-col justify-center gap-[18px] md:gap-5">
+        <li><a className="flex items-center gap-4 text-sm leading-[1.6] text-mute hover:text-ink" href={`mailto:${c.email}`}><Icon f="mail" />{c.email}</a></li>
+        <li><a className={row} href={c.linkedin} target="_blank" rel="noreferrer"><span aria-hidden className="size-[18px] border border-current flex items-center justify-center text-[9px] font-medium normal-case">in</span>{c.ln}</a></li>
+        <li className={row}><Icon f="pin" />{copy.hero.loc[lang]}</li>
       </ul>
-      <div className="relative md:col-span-2 border-t md:border-t-0 md:border-l bl overflow-hidden max-md:h-80">
-        <Flower size={300} rotate={160} flip tiltX={-20} className="absolute -right-24 -top-6 md:-right-28 md:top-auto md:-bottom-10" style={{ opacity: 0.35 }} />
-        <img src={slots.hero.src} alt="" className="relative h-full w-full object-contain object-bottom md:object-cover md:object-top grayscale contrast-110" />
+      <div className="relative md:w-[200px] h-[288px] md:h-auto md:min-h-[210px] md:border-l bl overflow-hidden">
+        <img src={slots.hero.src} alt="" className="absolute inset-0 h-full w-full object-contain object-bottom grayscale md:z-[1]" />
+        <Flower size={300} rotate={22} className="absolute right-[-110px] top-[20px] md:right-[-90px] md:top-[-40px]" style={{ opacity: 0.25 }} />
       </div>
     </section>
   );
@@ -211,13 +243,17 @@ export default function App() {
   const body: ReactNode = slug ? <ProjectPage slug={slug} lang={lang} /> : (
     <main id="main">
       <Hero lang={lang} />
-      <div className={`${frame} relative isolate`}>
-        {/* dim flowers seen through the panels */}
-        <Flower size={420} rotate={-70} flip tiltY={20} className="absolute left-0 top-16 -z-10 blur-[1px] max-md:hidden" style={{ opacity: 0.22 }} />
-        <Flower size={460} rotate={140} tiltX={20} className="absolute left-[30%] top-[52%] -z-10 blur-[1px] max-md:hidden" style={{ opacity: 0.18 }} />
-        <Projects lang={lang} />
-        <ProcessTools lang={lang} />
-        <About lang={lang} />
+      <div className={`${frame} relative`}>
+        <div className="relative">
+          <Projects lang={lang} />
+          <ProcessTools lang={lang} />
+          <About lang={lang} />
+          {/* faint flowers over the panels (Figma: Kwiat – narzędzia), desktop only */}
+          <div className="max-md:hidden pointer-events-none absolute inset-0" aria-hidden>
+            <Flower size={226} rotate={-90} className="absolute left-[-48px] top-[211px]" style={{ opacity: 0.13, filter: "none" }} />
+            <Flower size={456} rotate={140} className="absolute left-[19px] top-[787px]" style={{ opacity: 0.13, filter: "none" }} />
+          </div>
+        </div>
       </div>
     </main>
   );
@@ -227,9 +263,14 @@ export default function App() {
       <div className="grain" aria-hidden />
       <Nav lang={lang} setLang={setLang} />
       {body}
-      <footer className={`${frame} relative`}>
+      <footer className={`${frame} relative pb-8 md:pb-10`}>
         <Contact lang={lang} />
         <p className="bg-wine label text-ink text-center py-4 flex items-center justify-center gap-3">{copy.contact.thanks[lang]} <Star /></p>
+        {!slug && (
+          <div aria-hidden className="max-md:hidden pointer-events-none absolute inset-x-0 top-[-400px] bottom-0 overflow-hidden">
+            <Flower size={456} rotate={28} className="absolute left-[calc(50%-375px)] top-[215px]" style={{ opacity: 0.09, filter: "none" }} />
+          </div>
+        )}
       </footer>
     </>
   );
