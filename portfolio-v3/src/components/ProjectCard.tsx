@@ -1,5 +1,6 @@
 import { copy, type Lang, type Project } from "../content";
 import GraphicSlot from "./GraphicSlot";
+import LoopVideo from "./LoopVideo";
 
 export default function ProjectCard({ p, index, order = 0, lang }: { p: Project; index: number; order?: number; lang: Lang }) {
   const href = `#/projekt/${p.slug}`;
@@ -15,7 +16,9 @@ export default function ProjectCard({ p, index, order = 0, lang }: { p: Project;
         </div>
       </header>
       <div className="card-img zoom overflow-hidden border bl">
-        <GraphicSlot src={p.image} alt={`${p.name} – ${copy.projects.cover[lang]}`} label={p.name} className="w-full h-[264px] object-cover" />
+        {p.video
+          ? <LoopVideo src={p.video.src} poster={p.video.poster} label={`${p.name} – ${copy.projects.cover[lang]}`} controls={false} className="block w-full h-[264px] object-cover" />
+          : <GraphicSlot src={p.image} alt={`${p.name} – ${copy.projects.cover[lang]}`} label={p.name} className="w-full h-[264px] object-cover" />}
       </div>
       <ul className="flex flex-wrap gap-2">
         {p.cat.map((c) => <li key={c} className="chip">{copy.projects.cats[c][lang]}</li>)}

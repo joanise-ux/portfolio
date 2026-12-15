@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { copy, projects, type Lang } from "../content";
 import { ume, UME_URL, type L } from "../cases/ume";
 import GraphicSlot from "./GraphicSlot";
+import LoopVideo from "./LoopVideo";
 
 /* The UME case study, laid out after the product-design structure in cases/ume.ts:
    0 header, 1 problem, 2 audience, 3 research, 4 decisions, 5 flows, 6 validation, 7 next. */
@@ -41,22 +42,9 @@ const Shot = ({ img, lang, className = "" }: { img: { src: string; alt: L }; lan
   </figure>
 );
 
-/* The logo animation loops while on screen; with reduced motion it stays on the finished logo and waits for a click. */
 function LogoMotion({ lang }: { lang: Lang }) {
   const m = ume.problem.motion;
-  const ref = useRef<HTMLVideoElement>(null);
-  const [still] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || still) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 });
-    io.observe(v);
-    return () => io.disconnect();
-  }, [still]);
-  return (
-    <video ref={ref} src={m.src} poster={m.poster} aria-label={m.label[lang]} muted loop playsInline preload="metadata" controls={still}
-      className="block w-full h-auto aspect-square" />
-  );
+  return <LoopVideo src={m.src} poster={m.poster} label={m.label[lang]} className="block w-full h-auto aspect-square" />;
 }
 
 export default function UmeCase({ lang }: { lang: Lang }) {
