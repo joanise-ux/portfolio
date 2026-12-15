@@ -17,7 +17,7 @@ export function Flower({ size, rotate = 0, flip = false, tiltX = 0, tiltY = 0, c
   const transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotate(${rotate}deg) scaleX(${flip ? -1 : 1})`;
   return (
     <img
-      src="/flower.webp"
+      src={`${import.meta.env.BASE_URL}flower.webp`}
       alt=""
       aria-hidden
       loading="lazy"

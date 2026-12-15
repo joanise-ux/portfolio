@@ -7,7 +7,7 @@ Vite and published by Netlify from `main`.
 | --- | --- | --- |
 | `index.html`, `src/`, `design/v2/` | The portfolio: project orbit and list, Nuri, case studies, About, Kontakt, PL/EN | `/` |
 | `portfolio-pulpit/` | The earlier desktop portfolio (NEON OS), whole in one folder — see its own README | `/portfolio-pulpit/` |
-| `portfolio-v3/` | The new portfolio (React + TypeScript + Tailwind, from Figma Make) — its own project, not deployed yet. `cd portfolio-v3 && npm install && npm run dev` | — |
+| `portfolio-v3/` | The new portfolio (React + TypeScript + Tailwind, from Figma Make) — its own project, built by the root `npm run build` into `dist/portfolio-v3/`. `cd portfolio-v3 && npm install && npm run dev` | `/portfolio-v3/` |
 
 `public/assets/` holds the files both use (screenshots; the CV is off the site until the new one is ready).
 

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:v3",
+    "build:v3": "npm --prefix portfolio-v3 ci && npm --prefix portfolio-v3 run build",
     "preview": "vite preview"
   },
   "dependencies": {
