@@ -3,7 +3,7 @@ export type Cat = "ident" | "social" | "www" | "app";
 
 /* Replace these paths (files in /public) to swap graphics. Empty = placeholder. */
 export const slots = {
-  hero: { src: `${import.meta.env.BASE_URL}joanna.webp`, alt: { pl: "Portret Joanny Żuczkowskiej", en: "Portrait of Joanna Żuczkowska" } },
+  hero: { src: `${import.meta.env.BASE_URL}joanna-hero.webp`, alt: { pl: "Portret Joanny Żuczkowskiej", en: "Portrait of Joanna Żuczkowska" } },
   about: { src: "", alt: { pl: "Portret / grafika", en: "Portrait / graphic" } },
 };
 
