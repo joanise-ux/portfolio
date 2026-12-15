@@ -1,16 +1,15 @@
-/* The UME case study (product design), in both languages.
+/* The UME case study (product design), in both languages. The structure and
+   the {{gap}} convention are described in types.ts. Images live in public/ume/. */
 
-   Text in {{double braces}} is a gap still to be filled: it shows on the page
-   as a highlighted note, so nothing invented passes for a fact. Replace the
-   braces with the real content once you have it (research, test, numbers).
-   Images live in public/ume/; `img` left empty shows a placeholder slot. */
+import { t, type CaseStudy } from "./types";
 
-const t = (pl: string, en: string) => ({ pl, en });
-export type L = { pl: string; en: string };
 const pic = (f: string) => `${import.meta.env.BASE_URL}ume/${f}`;
-export const UME_URL = "https://ume-app-zeta.vercel.app/";
 
-export const ume = {
+export const ume: CaseStudy = {
+  slug: "ume",
+  name: "UME",
+  url: "https://ume-app-zeta.vercel.app/",
+
   /* 0. Header */
   oneLiner: t(
     "UME to prywatny fotodziennik dla ludzi zmęczonych social mediami. Bez obserwujących, bez lajków, bez zbierania danych.",
@@ -62,6 +61,7 @@ export const ume = {
       { name: "Apple Journal", cells: [t("{{}}", "{{}}"), t("{{}}", "{{}}"), t("Bezpłatna", "Free"), t("Wbudowana w system Apple", "Built into Apple's system"), t("{{}}", "{{}}")] },
       {
         name: "UME",
+        own: true,
         cells: [
           t("Szyfrowanie end-to-end, zero zbierania danych", "End-to-end encryption, no data collection"),
           t("Zdjęcia i klipy do 10 s na tablicy", "Photos and clips up to 10 s on a board"),
@@ -89,7 +89,6 @@ export const ume = {
       "Każda decyzja według tego samego schematu: jakie były opcje, co wybrałam, dlaczego i ile to kosztowało.",
       "Every decision follows the same pattern: what the options were, what I chose, why, and what it cost."
     ),
-    labels: [t("Opcje", "Options"), t("Wybór", "Choice"), t("Dlaczego", "Why"), t("Koszt", "Cost")],
     items: [
       {
         title: t("Zakres v1: tylko prywatny dziennik", "v1 scope: a private journal only"),
@@ -241,8 +240,6 @@ export const ume = {
     results: t("{{Wyniki: ile osób wykonało każde zadanie i co sprawiło trudność.}}", "{{Results: how many people completed each task and what was hard.}}"),
     changeTitle: t("Co zmieniłam po teście", "What I changed after the test"),
     change: t("{{Jedna zmiana: co nie działało, co zmieniłaś i dlaczego.}}", "{{One change: what didn't work, what you changed and why.}}"),
-    before: t("Przed", "Before"),
-    after: t("Po", "After"),
   },
 
   /* 7. What's next */
