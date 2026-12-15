@@ -31,8 +31,8 @@
 /* framed sections stacked into one bordered column, as in the moodboard */
 .panel { border: 1px solid var(--color-line); border-top: 0; background: rgba(23,17,17,.55); }
 #main > div > .panel:first-child { border-top: 1px solid var(--color-line); }
-.chip { display: inline-flex; align-items: center; border: 1px solid var(--color-line); background: #171111; padding: 6px 12px;
-  font: 400 10px/1.3 var(--font-sans); text-transform: uppercase; letter-spacing: .14em; color: #a3948a; transition: color .2s, border-color .2s; }
+.chip { display: inline-flex; align-items: center; border: 1px solid var(--color-line); background: #171111; padding: 5px 10px; white-space: nowrap;
+  font: 400 9px/1.3 var(--font-sans); text-transform: uppercase; letter-spacing: .14em; color: #a3948a; transition: color .2s, border-color .2s; }
 .chip-on { color: #e3c7b1; border-color: #c46a6a; }
 .flower { filter: drop-shadow(0 18px 28px rgba(0,0,0,.6)); opacity: .95; max-width: none; }
 #root { overflow-x: clip; }
@@ -42,8 +42,11 @@
 .grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: screen;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
-.word { font-family: var(--font-serif); text-transform: uppercase; line-height: .8; white-space: nowrap;
-  transform: scaleY(1.5); transform-origin: top center; display: block; text-align: center; }
+/* the tall PORTFOLIO word: condensed by stretching it up; the box keeps the stretched height */
+.word { --fs: 22vw; --sy: 2.75; font-family: var(--font-serif); text-transform: uppercase; line-height: .8; white-space: nowrap;
+  font-size: var(--fs); height: calc(var(--fs) * .8 * var(--sy)); display: block; text-align: center; }
+.word > span { display: block; transform: scaleY(var(--sy)); transform-origin: top center; }
+@media (min-width: 768px) { .word { --fs: min(18.5vw, 214px); --sy: 2.1; } }
 .glow { background: radial-gradient(closest-side, rgba(96,21,21,.75), rgba(96,21,21,.3) 55%, transparent); }
 
 @keyframes up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }

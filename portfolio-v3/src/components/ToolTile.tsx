@@ -25,9 +25,9 @@ const icons: Record<string, ReactNode> = {
 };
 export default function ToolTile({ name }: { name: string }) {
   return (
-    <li className="h-[52px] bg-panel border border-ink/10 hover:border-accent transition-colors flex items-center gap-3 px-3">
-      <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine/40">{icons[name]}</span>
-      <span className="font-sans uppercase text-[11px] sm:text-xs tracking-[0.05em] text-ink">{name}</span>
+    <li className="h-[48px] md:h-[44px] bg-panel border border-ink/10 hover:border-accent transition-colors flex items-center gap-3 px-3">
+      <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine/80 md:size-7">{icons[name]}</span>
+      <span className="font-sans uppercase text-[10px] tracking-[0.05em] md:whitespace-nowrap text-ink">{name}</span>
     </li>
   );
 }

@@ -12,7 +12,7 @@ function Rich({ s }: { s: string }) {
   return <>{s.split("**").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>))}</>;
 }
 /* the framed column every section after the hero sits in */
-const frame = "mx-auto max-w-[1280px] px-4 md:px-10";
+const frame = "mx-auto max-w-[1046px] px-4 md:px-10";
 const Star = () => <span aria-hidden className="text-accent">✦</span>;
 const head = "label text-ink flex items-center gap-3";
 
@@ -25,7 +25,7 @@ function Hero({ lang }: { lang: Lang }) {
     return () => removeEventListener("scroll", on);
   }, []);
   const h = copy.hero;
-  const tagline = <p className="font-sans uppercase font-light text-xl md:text-[26px] leading-[1.35] tracking-[0.06em] max-w-[19ch]">{h.tagline[lang]}</p>;
+  const tagline = <p className="font-sans uppercase font-light text-lg md:text-[26px] leading-[1.35] tracking-[0.06em] md:max-w-[19ch]">{h.tagline[lang]}</p>;
   const cta = <a href="#/#projekty" className="pill gap-3 self-start">{h.cta[lang]} <Star /></a>;
   const sign = <p className="font-script text-accent text-4xl md:text-5xl leading-none pl-2" aria-hidden>{copy.name}</p>;
   const bio = <p className="text-sm text-mute leading-relaxed max-w-[30ch]">{h.bio[lang]}</p>;
@@ -36,36 +36,38 @@ function Hero({ lang }: { lang: Lang }) {
     </div>
   );
   return (
-    <section className="relative overflow-clip md:h-[calc(100svh-64px)] md:min-h-[640px] md:max-h-[980px]">
+    <section className="relative overflow-clip md:h-[clamp(600px,58vw,760px)]">
       <div className="glow absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[140vw] md:w-auto md:h-[120%] z-0" aria-hidden />
       <div className={`${frame} relative h-full pt-5 md:pt-6 flex flex-col`}>
         <div className="flex justify-between label text-mute relative z-[1]">
           <span>{h.role[lang]}</span><span>{h.corner[lang]}</span>
         </div>
         <h1 className="fade-up w-full relative z-[1] mt-3">
-          <span className="word" style={{ fontSize: "min(20vw, 270px)" }} aria-label={h.word[lang]}>{h.word[lang]}</span>
+          <span className="word"><span>{h.word[lang]}</span></span>
         </h1>
 
-        {/* portrait: under the word on phones, anchored to the bottom on wider screens */}
-        <div className="relative z-[2] mx-auto -mt-[16vw] w-[78vw] aspect-[1790/2240] fade-up-2 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] md:[mask-image:linear-gradient(to_bottom,#000_88%,transparent)] md:absolute md:left-1/2 md:bottom-0 md:mt-0 md:w-auto md:h-[88%] md:-translate-x-1/2">
-          <div ref={g} className="h-full w-full">
+        {/* portrait, in front of the word: under it on phones, anchored to the bottom on wider screens */}
+        <div className="relative z-[2] mx-auto -mt-[42vw] w-[78vw] aspect-[1790/2240] md:absolute md:left-1/2 md:bottom-0 md:mt-0 md:w-auto md:h-[104%] md:-translate-x-1/2">
+          <div ref={g} className="h-full w-full fade-up-2 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] md:[mask-image:linear-gradient(to_bottom,#000_88%,transparent)]">
             <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-contain object-bottom" />
           </div>
+          {/* phone: the bio lies over the left of the portrait, the flower beside it */}
+          <p className="md:hidden absolute z-[3] -left-[3vw] bottom-[9%] w-[44vw] text-sm text-ink/80 leading-relaxed [text-shadow:0_1px_8px_#0e0b0b]">{h.bio[lang]}</p>
+          <Flower size={240} rotate={-20} tiltY={-18} className="md:hidden absolute z-[3] -right-[36vw] top-[43%]" />
         </div>
 
-        {/* phone: text stacked under the portrait */}
-        <div className="md:hidden relative z-[3] -mt-10 pb-10 flex flex-col gap-6">
-          {tagline}{cta}{sign}{bio}{loc}
+        {/* phone: signature over the bottom of the portrait, then the tagline */}
+        <div className="md:hidden relative z-[3] -mt-8 pb-10 flex flex-col gap-5">
+          {sign}{tagline}
         </div>
 
         {/* desktop: text either side of the portrait */}
-        <div className="max-md:hidden absolute inset-x-10 bottom-10 top-[48%] z-[3] flex justify-between pointer-events-none">
-          <div className="flex flex-col justify-between gap-6 pointer-events-auto">{tagline}<div className="flex flex-col gap-8">{cta}{sign}</div></div>
-          <div className="flex flex-col justify-between items-end gap-6 pt-1 pointer-events-auto">{bio}{loc}</div>
+        <div className="max-md:hidden absolute inset-x-10 bottom-12 top-[64%] z-[3] flex justify-between pointer-events-none">
+          <div className="flex flex-col gap-6 pointer-events-auto">{tagline}{cta}</div>
+          <div className="flex flex-col justify-between items-end gap-6 pt-10 pointer-events-auto">{bio}{loc}</div>
         </div>
       </div>
-      <Flower size={380} rotate={24} tiltY={-28} className="absolute -right-44 top-[46%] z-[2] max-md:hidden" />
-      <Flower size={170} rotate={-30} tiltY={-24} className="absolute -right-16 top-[28%] z-[2] md:hidden" />
+      <Flower size={330} rotate={24} tiltY={-28} className="absolute -right-36 top-[56%] z-[2] max-md:hidden" />
     </section>
   );
 }
@@ -102,10 +104,10 @@ function Projects({ lang }: { lang: Lang }) {
 function ProcessTools({ lang }: { lang: Lang }) {
   const t = copy.tools;
   return (
-    <section className="panel grid md:grid-cols-12" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
+    <section className="panel relative grid md:grid-cols-12" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
       <div className="md:col-span-7 relative p-5 md:p-6 md:border-r bl overflow-hidden">
         <h2 className={head}>{t.process[lang]} <Star /></h2>
-        <div className="mt-6 grid sm:grid-cols-[1fr_auto] gap-8 items-center">
+        <div className="mt-6 grid sm:grid-cols-[1fr_auto] gap-8 items-start">
           <ol className="flex flex-col gap-5">
             {t.steps.map((s) => (
               <li key={s.n} className="flex gap-5">
@@ -117,10 +119,14 @@ function ProcessTools({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
-          <div className="relative size-56 md:size-64 rounded-full border bl flex flex-col items-center justify-center text-center p-10 max-sm:mx-auto" aria-hidden>
-            <span className="absolute inset-4 rounded-full glow-soft" />
-            <Flower size={130} rotate={-18} tiltX={58} className="relative -mt-12 -mb-6" />
-            <p className="relative mt-4 font-serif italic text-2xl leading-tight text-ink/90">{t.note[lang]}</p>
+          <div className="relative flex flex-col items-end self-end max-sm:-mx-5 max-sm:pr-5 max-sm:pt-4" aria-hidden>
+            {/* phone: a thin curve runs behind the flower */}
+            <svg className="sm:hidden absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0 72 C 28 62, 30 12, 100 4" fill="none" stroke="rgba(227,199,177,.2)" strokeWidth="0.4" vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="absolute right-6 top-0 size-56 rounded-full glow-soft" />
+            <Flower size={190} rotate={-12} tiltX={18} className="relative self-center sm:self-start sm:-ml-4" />
+            <p className="relative -mt-8 font-serif italic text-2xl md:text-[26px] leading-[1.15] text-ink/90 text-right [text-shadow:0_2px_12px_#0e0b0b]">{t.note[lang].split(" ").map((w, i) => <span key={i} className="block">{w}</span>)}</p>
           </div>
         </div>
       </div>
@@ -139,15 +145,15 @@ function About({ lang }: { lang: Lang }) {
     <section id="o-mnie" className="panel">
       <div className="px-5 md:px-6 py-5 border-b bl"><h2 className={head}>{a.title[lang]} <Star /></h2></div>
       <div className="grid md:grid-cols-12">
-        <p className="md:col-span-5 p-5 md:p-6 md:border-r bl font-serif text-4xl md:text-5xl leading-[1.05]"><Rich s={a.headline[lang]} /></p>
-        <div className="md:col-span-4 p-5 md:p-6 md:border-r bl space-y-4 text-sm text-mute border-t md:border-t-0">
-          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-base" : ""}>{p[lang]}</p>)}
+        <p className="md:col-span-5 p-5 md:p-6 md:border-r bl font-serif text-4xl md:text-[38px] leading-[1.05]"><Rich s={a.headline[lang]} /></p>
+        <div className="md:col-span-4 p-5 md:p-6 md:border-r bl space-y-4 text-sm md:text-xs text-mute border-t md:border-t-0">
+          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-base md:text-sm" : ""}>{p[lang]}</p>)}
         </div>
         <dl className="md:col-span-3 border-t md:border-t-0 bl">
           {a.facts.map((f, i) => (
             <div key={i} className={`px-5 md:px-6 py-4 flex items-baseline gap-4 ${i ? "border-t bl" : ""}`}>
-              <dt className="font-serif text-4xl leading-none w-20 shrink-0">{f.n}</dt>
-              <dd className="label text-mute">{f.c[lang]}</dd>
+              <dt className="font-serif text-4xl md:text-[34px] leading-none w-20 md:w-16 shrink-0">{f.n}</dt>
+              <dd className="label text-mute md:text-[10px]">{f.c[lang]}</dd>
             </div>
           ))}
         </dl>
@@ -158,28 +164,29 @@ function About({ lang }: { lang: Lang }) {
 
 function Contact({ lang }: { lang: Lang }) {
   const c = copy.contact;
-  const row = "flex items-center gap-4 text-xs uppercase tracking-[0.1em] text-mute hover:text-ink";
+  const row = "flex items-center gap-3 text-xs md:text-[10px] uppercase tracking-[0.1em] text-mute hover:text-ink";
   const ic = { size: 18, strokeWidth: 1.2, "aria-hidden": true } as const;
   return (
     <section id="kontakt" className="panel grid md:grid-cols-12" aria-labelledby="kont">
-      <div className="md:col-span-4 p-5 md:p-8 md:border-r bl flex flex-col justify-center">
-        <h2 id="kont" className="font-sans uppercase font-light text-2xl md:text-[28px] leading-tight tracking-[0.06em]">
+      <div className="md:col-span-4 p-5 md:p-6 md:border-r bl flex flex-col justify-center">
+        <h2 id="kont" className="font-sans uppercase font-light text-2xl md:text-[22px] leading-tight tracking-[0.06em]">
           {c.lead[lang]}
-          <span className="block font-script normal-case tracking-normal text-accent text-6xl md:text-7xl mt-2 font-normal">{c.script[lang]}</span>
+          <span className="block font-script normal-case tracking-normal text-accent text-6xl md:text-[58px] mt-2 font-normal">{c.script[lang]}</span>
         </h2>
       </div>
-      <div className="md:col-span-3 p-5 md:p-8 md:border-r bl border-t md:border-t-0 flex flex-col justify-center gap-4">
-        <p className="font-sans uppercase text-sm tracking-[0.08em]">{c.open[lang]}</p>
+      <div className="md:col-span-3 p-5 md:p-6 md:border-r bl border-t md:border-t-0 flex flex-col justify-center gap-4">
+        <p className="font-sans uppercase text-sm md:text-xs tracking-[0.08em]">{c.open[lang]}</p>
         <p className="text-xs text-mute leading-relaxed">{c.text[lang]}</p>
-        <a href={`mailto:${c.email}`} className="pill gap-3 self-start mt-2">{c.send[lang]} <Star /></a>
+        <a href={`mailto:${c.email}`} className="pill gap-3 self-start mt-2 whitespace-nowrap md:text-xs md:px-4 md:py-2">{c.send[lang]} <Star /></a>
       </div>
-      <ul className="md:col-span-3 p-5 md:p-8 border-t md:border-t-0 bl flex flex-col justify-center gap-5">
-        <li><a className={`${row} normal-case tracking-normal text-sm break-all`} href={`mailto:${c.email}`}><Mail {...ic} />{c.email}</a></li>
+      <ul className="md:col-span-3 p-5 md:p-6 border-t md:border-t-0 bl flex flex-col justify-center gap-5">
+        <li><a className="flex items-center gap-3 text-sm md:text-[11px] text-mute hover:text-ink break-all" href={`mailto:${c.email}`}><Mail {...ic} />{c.email}</a></li>
         <li><a className={row} href={c.linkedin} target="_blank" rel="noreferrer"><span aria-hidden className="size-[18px] border border-current flex items-center justify-center text-[9px] font-semibold normal-case">in</span>{c.ln}</a></li>
         <li className={row}><MapPin {...ic} />{copy.hero.loc[lang]}</li>
       </ul>
-      <div className="md:col-span-2 border-t md:border-t-0 md:border-l bl overflow-hidden max-md:h-72">
-        <img src={slots.hero.src} alt="" className="h-full w-full object-cover object-top grayscale contrast-110" />
+      <div className="relative md:col-span-2 border-t md:border-t-0 md:border-l bl overflow-hidden max-md:h-80">
+        <Flower size={300} rotate={160} flip tiltX={-20} className="absolute -right-24 -top-6 md:-right-28 md:top-auto md:-bottom-10" style={{ opacity: 0.35 }} />
+        <img src={slots.hero.src} alt="" className="relative h-full w-full object-contain object-bottom md:object-cover md:object-top grayscale contrast-110" />
       </div>
     </section>
   );
@@ -204,9 +211,10 @@ export default function App() {
   const body: ReactNode = slug ? <ProjectPage slug={slug} lang={lang} /> : (
     <main id="main">
       <Hero lang={lang} />
-      <div className={`${frame} relative`}>
-        <Flower size={300} rotate={-70} flip tiltY={32} className="absolute -left-48 top-24 z-[5] max-xl:hidden" />
-        <Flower size={220} rotate={140} tiltX={40} className="absolute -right-32 top-[63%] z-[5] max-xl:hidden" />
+      <div className={`${frame} relative isolate`}>
+        {/* dim flowers seen through the panels */}
+        <Flower size={420} rotate={-70} flip tiltY={20} className="absolute left-0 top-16 -z-10 blur-[1px] max-md:hidden" style={{ opacity: 0.22 }} />
+        <Flower size={460} rotate={140} tiltX={20} className="absolute left-[30%] top-[52%] -z-10 blur-[1px] max-md:hidden" style={{ opacity: 0.18 }} />
         <Projects lang={lang} />
         <ProcessTools lang={lang} />
         <About lang={lang} />
@@ -220,8 +228,6 @@ export default function App() {
       <Nav lang={lang} setLang={setLang} />
       {body}
       <footer className={`${frame} relative`}>
-        <Flower size={250} rotate={200} flip tiltX={-30} tiltY={20} className="absolute -right-32 -bottom-6 z-[5] max-md:hidden" />
-        <Flower size={140} rotate={200} flip tiltX={-30} className="absolute -right-10 bottom-4 z-[5] md:hidden" />
         <Contact lang={lang} />
         <p className="bg-wine label text-ink text-center py-4 flex items-center justify-center gap-3">{copy.contact.thanks[lang]} <Star /></p>
       </footer>
