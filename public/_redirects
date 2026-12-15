@@ -1,3 +1,6 @@
-# the portfolio used to live at /lab/ before it became the home page
-/lab    /    301
-/lab/*  /    301
+# the orbit portfolio used to live at /lab/, then at / — it is now at /portfolio-v2/
+/lab    /portfolio-v2/    301
+/lab/*  /portfolio-v2/    301
+# the new portfolio was at /portfolio-v3/ before it became the home page
+/portfolio-v3    /    301
+/portfolio-v3/*  /    301
