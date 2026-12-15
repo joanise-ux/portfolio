@@ -39,6 +39,16 @@ export const ume = {
       ),
     ],
     image: { src: pic("um-start.jpg"), alt: t("Logo UME w kolorze bordo na kremowym tle", "The UME logo in burgundy on a cream background") },
+    /* the logo animation (public/ume/um-logo.mp4), shown in place of the still logo */
+    motion: {
+      src: pic("um-logo.mp4"),
+      poster: pic("um-logo-poster.jpg"),
+      label: t("Animacja logo UME: kwiat śliwy rysuje się jedną linią i zamienia w napis UME", "The UME logo animation: a plum blossom draws itself in a single line and turns into the word UME"),
+      caption: t(
+        "Animacja logo, którą zaprojektowałam do ekranu startowego. Kwiat śliwy rysuje się jedną linią, rozkwita i zamienia w napis UME.",
+        "The logo animation I designed for the splash screen. A plum blossom draws itself in a single line, blooms and turns into the word UME."
+      ),
+    },
   },
 
   /* 2. Audience */

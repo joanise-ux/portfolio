@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { copy, projects, type Lang } from "../content";
 import { ume, UME_URL, type L } from "../cases/ume";
 import GraphicSlot from "./GraphicSlot";
@@ -40,6 +40,24 @@ const Shot = ({ img, lang, className = "" }: { img: { src: string; alt: L }; lan
     <GraphicSlot src={img.src || undefined} alt={img.alt[lang]} label={img.alt[lang]} className="block w-full h-auto min-h-[220px] object-cover" />
   </figure>
 );
+
+/* The logo animation loops while on screen; with reduced motion it stays on the finished logo and waits for a click. */
+function LogoMotion({ lang }: { lang: Lang }) {
+  const m = ume.problem.motion;
+  const ref = useRef<HTMLVideoElement>(null);
+  const [still] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || still) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [still]);
+  return (
+    <video ref={ref} src={m.src} poster={m.poster} aria-label={m.label[lang]} muted loop playsInline preload="metadata" controls={still}
+      className="block w-full h-auto aspect-square" />
+  );
+}
 
 export default function UmeCase({ lang }: { lang: Lang }) {
   const c = copy.projects;
@@ -84,7 +102,12 @@ export default function UmeCase({ lang }: { lang: Lang }) {
           <div className="md:col-span-5 space-y-5 text-mute leading-[1.7]">
             {ume.problem.text.map((p) => <p key={p.pl}><Txt s={p[lang]} /></p>)}
           </div>
-          <Shot img={ume.problem.image} lang={lang} className="md:col-span-4" />
+          <figure className="reveal md:col-span-4">
+            <div className="border bl overflow-hidden bg-[#f0e3d2] flex justify-center">
+              <LogoMotion lang={lang} />
+            </div>
+            <figcaption className="mt-3 text-sm text-mute leading-[1.6]">{ume.problem.motion.caption[lang]}</figcaption>
+          </figure>
         </div>
       </Section>
 
