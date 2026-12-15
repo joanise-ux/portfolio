@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { copy, projects, type Lang } from "../content";
 import { labels as lb, type CaseStudy as Data, type Img } from "../cases/types";
 import GraphicSlot from "./GraphicSlot";
+import LoopVideo from "./LoopVideo";
 
 /* A case study page, laid out after the structure in cases/types.ts:
    0 header, 1 problem, 2 audience, 3 research, 4 decisions, 5 flows, 6 validation, 7 next. */
@@ -87,7 +88,14 @@ export default function CaseStudy({ data: cs, lang }: { data: Data; lang: Lang }
           <div className="md:col-span-5 space-y-5 text-mute leading-[1.7]">
             {cs.problem.text.map((p) => <p key={p.pl}><Txt s={p[lang]} /></p>)}
           </div>
-          {cs.problem.image ? <Shot img={cs.problem.image} lang={lang} className="md:col-span-4" /> : null}
+          {cs.problem.motion ? (
+            <figure className="reveal md:col-span-4">
+              <div className="border bl overflow-hidden">
+                <LoopVideo src={cs.problem.motion.src} poster={cs.problem.motion.poster} label={cs.problem.motion.label[lang]} className="block w-full h-auto aspect-square object-cover" />
+              </div>
+              <figcaption className="mt-3 text-sm text-mute leading-[1.6]">{cs.problem.motion.caption[lang]}</figcaption>
+            </figure>
+          ) : cs.problem.image ? <Shot img={cs.problem.image} lang={lang} className="md:col-span-4" /> : null}
         </div>
       </Section>
 

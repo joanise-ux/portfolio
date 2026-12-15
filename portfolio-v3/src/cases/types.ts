@@ -23,7 +23,8 @@ export type CaseStudy = {
   link?: L;
 
   /* 1. Problem */
-  problem: { title: L; text: L[]; image?: Img };
+  /* `motion` (a looping clip, e.g. a logo animation) takes the image's place */
+  problem: { title: L; text: L[]; image?: Img; motion?: { src: string; poster: string; label: L; caption: L } };
 
   /* 2. Who it's for: real people, no stock persona */
   audience: { title: L; text: L };
