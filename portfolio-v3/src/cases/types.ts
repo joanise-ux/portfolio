@@ -95,3 +95,31 @@ export const labels = {
   before: t("Przed", "Before"),
   after: t("Po", "After"),
 };
+
+/* A competitor row still to be filled in: `cols` cells after the name. */
+export const gapRow = (name: string, cols: number) => ({ name: `{{${name}}}`, cells: Array.from({ length: cols }, () => t("{{}}", "{{}}")) });
+
+/* Parts that read the same in every case study. */
+export const common = {
+  decisionsTitle: t("Kluczowe decyzje", "Key decisions"),
+  decisionsIntro: t(
+    "Każda decyzja według tego samego schematu: jakie były opcje, co wybrałam, dlaczego i ile to kosztowało.",
+    "Every decision follows the same pattern: what the options were, what I chose, why, and what it cost."
+  ),
+  interviewsTitle: t("5 rozmów po 15 minut", "5 conversations, 15 minutes each"),
+  quotes: [t("{{cytat 1}}", "{{quote 1}}"), t("{{cytat 2}}", "{{quote 2}}"), t("{{cytat 3}}", "{{quote 3}}")],
+  insights: [t("{{wniosek 1}}", "{{insight 1}}"), t("{{wniosek 2}}", "{{insight 2}}"), t("{{wniosek 3}}", "{{insight 3}}")],
+  results: t("{{Wyniki: ile osób wykonało każde zadanie i co sprawiło trudność.}}", "{{Results: how many people completed each task and what was hard.}}"),
+  changeTitle: t("Co zmieniłam po teście", "What I changed after the test"),
+  change: t("{{Jedna zmiana: co nie działało, co zmieniłaś i dlaczego.}}", "{{One change: what didn't work, what you changed and why.}}"),
+  nextTitle: t("Co dalej i jak mierzyłabym sukces", "What's next and how I'd measure success"),
+  metricsTitle: t("Metryki", "Metrics"),
+  v2Title: t("Plan v2", "v2 plan"),
+  learnedTitle: t("Czego się nauczyłam", "What I learned"),
+  learned: t("{{Jedno zdanie o tym, czego się nauczyłaś.}}", "{{One sentence on what you learned.}}"),
+  audienceTitle: t("Dla kogo", "Who it's for"),
+  researchTitle: t("Research", "Research"),
+  tableTitle: t("Analiza konkurencji", "Competitor analysis"),
+  flowsTitle: t("Kluczowe flow i ekrany", "Key flows and screens"),
+  validationTitle: t("Walidacja", "Validation"),
+};
