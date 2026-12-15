@@ -6,6 +6,7 @@ import GraphicSlot from "./components/GraphicSlot";
 import ToolTile from "./components/ToolTile";
 import ProjectCard from "./components/ProjectCard";
 import ProjectPage from "./components/ProjectPage";
+import { Flower, FlowerStem } from "./components/Flower";
 
 function Rich({ s }: { s: string }) {
   return <>{s.split("**").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>))}</>;
@@ -63,6 +64,8 @@ function Hero({ lang }: { lang: Lang }) {
           <div className="flex flex-col justify-between items-end gap-6 pt-1 pointer-events-auto">{bio}{loc}</div>
         </div>
       </div>
+      <Flower size={320} rotate={18} className="absolute -right-40 top-[52%] z-[2] max-md:hidden" />
+      <Flower size={150} rotate={-24} className="absolute -right-14 top-[30%] z-[2] md:hidden" />
     </section>
   );
 }
@@ -116,7 +119,7 @@ function ProcessTools({ lang }: { lang: Lang }) {
           </ol>
           <div className="relative size-56 md:size-64 rounded-full border bl flex flex-col items-center justify-center text-center p-10 max-sm:mx-auto" aria-hidden>
             <span className="absolute inset-4 rounded-full glow-soft" />
-            <span className="relative text-accent text-3xl">✦</span>
+            <FlowerStem size={140} className="relative -mt-10 -mb-4" />
             <p className="relative mt-4 font-serif italic text-2xl leading-tight text-ink/90">{t.note[lang]}</p>
           </div>
         </div>
@@ -201,7 +204,9 @@ export default function App() {
   const body: ReactNode = slug ? <ProjectPage slug={slug} lang={lang} /> : (
     <main id="main">
       <Hero lang={lang} />
-      <div className={`${frame} pb-0`}>
+      <div className={`${frame} relative`}>
+        <Flower size={280} rotate={-14} className="absolute -left-44 top-28 z-[5] max-xl:hidden" />
+        <Flower size={200} rotate={40} className="absolute -right-32 top-[64%] z-[5] max-xl:hidden" />
         <Projects lang={lang} />
         <ProcessTools lang={lang} />
         <About lang={lang} />
@@ -214,7 +219,9 @@ export default function App() {
       <div className="grain" aria-hidden />
       <Nav lang={lang} setLang={setLang} />
       {body}
-      <footer className={frame}>
+      <footer className={`${frame} relative`}>
+        <Flower size={210} rotate={62} className="absolute -right-28 bottom-0 z-[5] max-md:hidden" />
+        <Flower size={130} rotate={62} className="absolute -right-8 bottom-6 z-[5] md:hidden" />
         <Contact lang={lang} />
         <p className="bg-wine label text-ink text-center py-4 flex items-center justify-center gap-3">{copy.contact.thanks[lang]} <Star /></p>
       </footer>
