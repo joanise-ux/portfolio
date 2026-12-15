@@ -23,7 +23,7 @@ const m = (px: number) => `${(px / 3.9).toFixed(3)}vw`;
 
 function Hero({ lang }: { lang: Lang }) {
   const h = copy.hero;
-  const portrait = <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-fill" />;
+  const portrait = <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-fill grayscale" />;
   const loc = (
     <div className="flex items-center gap-4">
       <p className="label text-mute">{h.loc[lang]}</p>
@@ -52,6 +52,7 @@ function Hero({ lang }: { lang: Lang }) {
             </div>
             <p className="absolute left-[76.7%] top-[71.65%] w-[260px] text-sm leading-[1.6] text-mute z-[4]">{h.bio[lang]}</p>
             <div className="absolute left-[76.7%] bottom-[53px] z-[4]">{loc}</div>
+            <p className="absolute left-[5.25%] top-[91.3%] font-script text-accent text-[48px] leading-none whitespace-nowrap z-[4]" aria-hidden>{copy.name}</p>
           </div>
         </div>
         <Flower size={380} rotate={24} className="absolute left-[calc(50%+551px)] top-[63.5%] z-[4]" />
