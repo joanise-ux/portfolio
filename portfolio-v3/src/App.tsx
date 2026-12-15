@@ -6,6 +6,7 @@ import ToolTile from "./components/ToolTile";
 import ProjectCard from "./components/ProjectCard";
 import ProjectPage from "./components/ProjectPage";
 import { Flower } from "./components/Flower";
+import { useMotion } from "./motion";
 
 function Rich({ s }: { s: string }) {
   return <>{s.split("**").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>))}</>;
@@ -18,6 +19,18 @@ const fig = (f: string) => `${import.meta.env.BASE_URL}figma/${f}`;
 const Icon = ({ f, size = 18, className = "" }: { f: string; size?: number; className?: string }) => (
   <img src={fig(`icons/${f}.svg`)} alt="" aria-hidden width={size} height={size} className={`shrink-0 ${className}`} />
 );
+/* The process curves (public/figma/process-curve*.svg), inline so the line can draw itself (.draw in index.css) */
+const CurveDesktop = ({ className = "" }: { className?: string }) => (
+  <svg aria-hidden width={473} height={384} viewBox="0 0 473 384" fill="none" className={`draw ${className}`}>
+    <path pathLength={1} d="M473 0.5C452.0 2.6 379.0 8.4 347 13C315.0 17.6 302.8 18.0 281 28C259.2 38.0 233.8 56.5 216 73C198.2 89.5 184.0 109.0 174 127C164.0 145.0 161.5 163.0 156 181C150.5 199.0 149.0 217.0 141 235C133.0 253.0 122.5 271.0 108 289C93.5 307.0 71.9 327.2 54 343C36.1 358.8 9.4 376.8 0.5 383.5" stroke="#352C29" strokeLinejoin="round" />
+  </svg>
+);
+const CurveMobile = ({ className = "" }: { className?: string }) => (
+  <svg aria-hidden width={355} height={174} viewBox="0 0 355.234 173.958" preserveAspectRatio="none" overflow="visible" fill="none" className={`draw ${className}`}>
+    <path pathLength={1} d="M355.197 0.498623L218.639 10.654C199.053 12.1106 180.131 18.3876 163.558 28.9263L155.772 33.8779C136.532 46.112 122.367 64.8918 115.89 86.7519C107.915 113.668 88.3811 135.643 62.5846 146.717L0.197236 173.499" stroke="#352C29" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+  </svg>
+);
+
 /* mobile hero is drawn at 390 px wide and scales with the screen */
 const m = (px: number) => `${(px / 3.9).toFixed(3)}vw`;
 
@@ -69,7 +82,7 @@ function Hero({ lang }: { lang: Lang }) {
         <div className="absolute fade-up-2" style={{ left: m(42), top: m(127), width: m(282), height: m(363) }}>{portrait}</div>
         <div className="absolute inset-x-0 bg-gradient-to-b from-transparent to-bg" style={{ top: m(400), height: m(90) }} aria-hidden />
         <p className="absolute text-sm leading-[1.6] text-mute" style={{ left: m(25), top: m(318), width: m(158) }}>{h.bio[lang]}</p>
-        <Flower size={274} rotate={24} className="absolute" style={{ left: m(239), top: m(211), width: m(274), height: m(274), opacity: 0.67 }} />
+        <Flower size={274} rotate={24} parallax={0.06} className="absolute" style={{ left: m(239), top: m(211), width: m(274), height: m(274), opacity: 0.67 }} />
         <p className="absolute font-script text-accent leading-none whitespace-nowrap" style={{ left: m(15), top: m(462), fontSize: m(38) }} aria-hidden>{copy.name}</p>
         <p className="absolute font-sans uppercase leading-[1.35] tracking-[0.06em]" style={{ left: m(16), right: m(16), top: m(517), fontSize: m(20) }}>{h.tagline[lang]}</p>
       </div>
@@ -83,7 +96,7 @@ function Projects({ lang }: { lang: Lang }) {
   const [f, setF] = useState("featured");
   const list = !all ? projects.slice(0, 3) : f === "featured" ? projects : projects.filter((p) => p.cat.includes(f as never));
   return (
-    <section id="projekty" className="panel relative">
+    <section id="projekty" className="reveal panel relative">
       <div className="p-5 md:px-6 flex flex-col items-start md:flex-row md:items-center md:justify-between gap-3 border-b bl">
         <h2 className={head}>{all ? c.title[lang] : c.selected[lang]} <Star /></h2>
         <button onClick={() => { setAll(!all); setF("featured"); }} className="label text-mute hover:text-ink flex items-center gap-3">
@@ -100,7 +113,7 @@ function Projects({ lang }: { lang: Lang }) {
         </div>
       )}
       <div className="grid md:grid-cols-3 -mb-px md:-mr-px">
-        {list.map((p) => <ProjectCard key={p.slug} p={p} index={projects.indexOf(p)} lang={lang} />)}
+        {list.map((p, i) => <ProjectCard key={p.slug} p={p} index={projects.indexOf(p)} order={i % 3} lang={lang} />)}
       </div>
     </section>
   );
@@ -109,8 +122,8 @@ function Projects({ lang }: { lang: Lang }) {
 function Steps({ lang }: { lang: Lang }) {
   return (
     <ol className="flex flex-col gap-5">
-      {copy.tools.steps.map((s) => (
-        <li key={s.n} className="flex gap-5">
+      {copy.tools.steps.map((s, i) => (
+        <li key={s.n} className="reveal reveal-sm flex gap-5" style={{ ["--d" as string]: i + 1 }}>
           <span className="font-serif text-[30px] leading-none text-mute w-9 shrink-0">{s.n}</span>
           <div>
             <h3 className="font-sans uppercase text-sm leading-[1.4] tracking-[0.08em] text-ink">{s.h[lang]}</h3>
@@ -129,7 +142,7 @@ function Tools({ lang }: { lang: Lang }) {
   const t = copy.tools;
   return (
     <>
-      <ul className="grid grid-cols-2 gap-2">{t.items.map((x) => <ToolTile key={x} name={x} />)}</ul>
+      <ul className="grid grid-cols-2 gap-2">{t.items.map((x, i) => <ToolTile key={x} name={x} order={i + 1} />)}</ul>
       <p className="label text-mute">{t.more[lang]}</p>
     </>
   );
@@ -140,12 +153,12 @@ function ProcessTools({ lang }: { lang: Lang }) {
   return (
     <>
       {/* desktop: one panel, process (698) | tools (500) */}
-      <section className="max-md:hidden panel relative flex" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
+      <section className="max-md:hidden reveal panel relative flex" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
         <div className="relative w-[58.2%] min-h-[482px] border-r bl p-6">
           <h2 className={head}>{t.process[lang]} <Star /></h2>
           <div className="mt-6"><Steps lang={lang} /></div>
-          <img src={fig("process-curve-desktop.svg")} alt="" aria-hidden width={473} height={384} className="absolute left-[224px] top-[98px] pointer-events-none" />
-          <Flower size={179} rotate={-70} className="absolute left-[58.9%] top-[161px]" style={{ opacity: 0.79 }} />
+          <CurveDesktop className="absolute left-[224px] top-[98px] pointer-events-none" />
+          <Flower size={179} rotate={-70} spin="spin-rev" className="absolute left-[58.9%] top-[161px]" style={{ opacity: 0.79 }} />
           <Note lang={lang} className="absolute right-5 top-[338px]" />
         </div>
         <div className="flex-1 p-6 flex flex-col gap-6">
@@ -155,16 +168,16 @@ function ProcessTools({ lang }: { lang: Lang }) {
       </section>
 
       {/* phone: two panels */}
-      <section className="md:hidden panel relative overflow-clip" aria-labelledby="proc-m">
+      <section className="md:hidden reveal panel relative overflow-clip" aria-labelledby="proc-m">
         <div className="p-5 border-b bl"><h2 id="proc-m" className={head}>{t.process[lang]} <Star /></h2></div>
         <div className="px-5 pt-2 pb-6"><Steps lang={lang} /></div>
         <div className="relative h-[280px]" aria-hidden>
-          <img src={fig("process-curve.svg")} alt="" width={355} height={174} className="absolute left-0 top-0 w-full h-auto" />
-          <Flower size={179} rotate={-70} className="absolute left-[36%] top-px" style={{ opacity: 0.79 }} />
+          <CurveMobile className="absolute left-0 top-0 w-full h-auto" />
+          <Flower size={179} rotate={-70} spin="spin-rev" className="absolute left-[36%] top-px" style={{ opacity: 0.79 }} />
           <Note lang={lang} className="absolute right-6 top-[150px]" />
         </div>
       </section>
-      <section className="md:hidden panel" aria-labelledby="tools-m">
+      <section className="md:hidden reveal panel" aria-labelledby="tools-m">
         <div className="p-5 border-b bl"><h2 id="tools-m" className={head}>{t.title[lang]} <Star /></h2></div>
         <div className="px-5 pt-2 pb-5 flex flex-col gap-4"><Tools lang={lang} /></div>
       </section>
@@ -175,7 +188,7 @@ function ProcessTools({ lang }: { lang: Lang }) {
 function About({ lang }: { lang: Lang }) {
   const a = copy.about;
   return (
-    <section id="o-mnie" className="panel">
+    <section id="o-mnie" className="reveal panel">
       <div className="p-5 md:px-6 border-b bl"><h2 className={head}>{a.title[lang]} <Star /></h2></div>
       <div className="flex flex-col md:flex-row">
         <p className="md:w-[41.7%] p-5 md:p-6 max-md:border-b md:border-r bl font-serif text-[38px] md:text-5xl leading-[1.05]"><Rich s={a.headline[lang]} /></p>
@@ -199,7 +212,7 @@ function Contact({ lang }: { lang: Lang }) {
   const c = copy.contact;
   const row = "flex items-center gap-4 text-xs leading-[1.3] uppercase tracking-[0.1em] text-mute hover:text-ink";
   return (
-    <section id="kontakt" className="panel flex flex-col md:flex-row" aria-labelledby="kont">
+    <section id="kontakt" className="reveal panel flex flex-col md:flex-row" aria-labelledby="kont">
       <div className="md:w-[33.3%] px-5 py-7 md:p-8 max-md:border-b md:border-r bl flex flex-col justify-center gap-1">
         <h2 id="kont" className="font-sans uppercase text-[22px] md:text-[26px] leading-[1.35] tracking-[0.06em]">
           {c.lead[lang]}
@@ -222,7 +235,7 @@ function Contact({ lang }: { lang: Lang }) {
         <div aria-hidden className="max-md:hidden absolute inset-0 overflow-hidden opacity-[0.25]">
           <img src={`${import.meta.env.BASE_URL}flower.webp`} alt="" className="absolute max-w-none" style={{ left: "54.37%", top: "-80.89%", width: "359.81%", height: "278.92%" }} />
         </div>
-        <Flower size={300} rotate={22} className="md:hidden absolute right-[-110px] top-[20px]" style={{ opacity: 0.25 }} />
+        <Flower size={300} rotate={22} parallax={0.05} className="md:hidden absolute right-[-110px] top-[20px]" style={{ opacity: 0.25 }} />
       </div>
     </section>
   );
@@ -237,11 +250,11 @@ function parse(h: string) {
    (x from the frame's left edge, y from the bottom of the 64 px navigation). Desktop only. */
 const flowerSrc = `${import.meta.env.BASE_URL}flower.webp`;
 type DecoProps = { x: number; y: number; w: number; h: number; rotate: number; iw: number; ih: number; opacity: number };
-function Deco({ x, y, w, h, rotate, iw, ih, opacity }: DecoProps) {
+function Deco({ x, y, w, h, rotate, iw, ih, opacity, k = 0.08, rev = false }: DecoProps & { k?: number; rev?: boolean }) {
   return (
-    <div className="absolute flex items-center justify-center" style={{ left: x, top: y - 64, width: w, height: h }}>
+    <div data-parallax={k} className="absolute flex items-center justify-center" style={{ left: x, top: y - 64, width: w, height: h }}>
       <div className="relative" style={{ transform: `rotate(${rotate}deg)`, width: iw, height: ih }}>
-        <img src={flowerSrc} alt="" className="absolute inset-0 size-full max-w-none object-cover" style={{ opacity }} />
+        <img src={flowerSrc} alt="" className={`${rev ? "spin-rev" : "spin"} absolute inset-0 size-full max-w-none object-cover`} style={{ opacity }} />
       </div>
     </div>
   );
@@ -251,14 +264,15 @@ function Decor() {
     <div aria-hidden className="max-md:hidden pointer-events-none absolute inset-0 z-[5] overflow-hidden">
       <div className="absolute top-0 bottom-0 left-1/2 w-[1440px] ml-[-720px]">
         <Deco x={882} y={75 + 64} w={642.597} h={643.943} rotate={140} iw={451.138} ih={462.058} opacity={0.13} />
-        <Deco x={46} y={1593} w={642.597} h={643.943} rotate={140} iw={451.138} ih={462.058} opacity={0.13} />
-        <Deco x={665.69} y={1919.1} w={615.224} h={619.741} rotate={27.99} iw={451.138} ih={462.058} opacity={0.09} />
+        <Deco k={0.12} rev x={46} y={1593} w={642.597} h={643.943} rotate={140} iw={451.138} ih={462.058} opacity={0.13} />
+        <Deco k={0.05} x={665.69} y={1919.1} w={615.224} h={619.741} rotate={27.99} iw={451.138} ih={462.058} opacity={0.09} />
       </div>
     </div>
   );
 }
 
 export default function App() {
+  useMotion();
   const [lang, setLang] = useState<Lang>("pl");
   const [hash, setHash] = useState(location.hash);
   useEffect(() => { const on = () => setHash(location.hash); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);

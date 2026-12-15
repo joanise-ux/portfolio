@@ -6,9 +6,9 @@ const icon: Record<string, string> = {
 };
 const letters: Record<string, string> = { Illustrator: "Ai", Photoshop: "Ps" };
 
-export default function ToolTile({ name }: { name: string }) {
+export default function ToolTile({ name, order = 0 }: { name: string; order?: number }) {
   return (
-    <li className="h-[52px] bg-panel border bl hover:border-accent transition-colors flex items-center gap-2 px-2 md:gap-3 md:px-3">
+    <li style={{ ["--d" as string]: order }} className="reveal reveal-sm h-[52px] bg-panel border bl hover:border-accent transition-colors flex items-center gap-2 px-2 md:gap-3 md:px-3">
       <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine" aria-hidden>
         {letters[name] ? (
           <span className="flex size-[18px] items-center justify-center border border-accent text-[8px] leading-none text-accent">{letters[name]}</span>

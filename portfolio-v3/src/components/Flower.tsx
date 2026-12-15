@@ -11,9 +11,11 @@ type Props = {
   tiltY?: number; // degrees, turning left/right
   className?: string;
   style?: CSSProperties;
+  spin?: "spin" | "spin-rev" | false; // slow turn (index.css)
+  parallax?: number; // drift against the scroll (motion.ts)
 };
 
-export function Flower({ size, rotate = 0, flip = false, tiltX = 0, tiltY = 0, className = "", style }: Props) {
+export function Flower({ size, rotate = 0, flip = false, tiltX = 0, tiltY = 0, className = "", style, spin = "spin", parallax }: Props) {
   const transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotate(${rotate}deg) scaleX(${flip ? -1 : 1})`;
   return (
     <img
@@ -24,7 +26,8 @@ export function Flower({ size, rotate = 0, flip = false, tiltX = 0, tiltY = 0, c
       decoding="async"
       width={size}
       height={size}
-      className={`flower pointer-events-none select-none ${className}`}
+      data-parallax={parallax}
+      className={`flower pointer-events-none select-none ${spin || ""} ${className}`}
       style={{ width: size, height: size, transform, ...style }}
     />
   );
