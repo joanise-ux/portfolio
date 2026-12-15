@@ -69,7 +69,7 @@
 .card-num, .card-title { transition: color .3s, translate .35s cubic-bezier(.2,.7,.2,1); }
 .group:hover .card-num { color: #c46a6a; }
 .group:hover .card-title { translate: 6px 0; }
-/* About facts: the number turns accent on hover */
+/* About facts and process steps: the number turns accent on hover */
 .fact-num { transition: color .3s, translate .35s cubic-bezier(.2,.7,.2,1); }
 .fact:hover .fact-num { color: #c46a6a; translate: 4px 0; }
 .zoom:hover img, .zoom:hover .ph, .group:hover .zoom img, .group:hover .zoom .ph { transform: scale(1.04); }
