@@ -123,8 +123,8 @@ function Steps({ lang }: { lang: Lang }) {
   return (
     <ol className="flex flex-col gap-5">
       {copy.tools.steps.map((s, i) => (
-        <li key={s.n} className="reveal reveal-sm flex gap-5" style={{ ["--d" as string]: i + 1 }}>
-          <span className="font-serif text-[30px] leading-none text-mute w-9 shrink-0">{s.n}</span>
+        <li key={s.n} className="fact reveal reveal-sm flex gap-5" style={{ ["--d" as string]: i + 1 }}>
+          <span className="fact-num font-serif text-[30px] leading-none text-mute w-9 shrink-0">{s.n}</span>
           <div>
             <h3 className="font-sans uppercase text-sm leading-[1.4] tracking-[0.08em] text-ink">{s.h[lang]}</h3>
             <p className="mt-1 text-xs leading-[1.6] text-mute md:w-[230px]">{s.d[lang]}</p>
