@@ -274,7 +274,13 @@ function Decor() {
 export default function App() {
   useMotion();
   const [lang, setLang] = useState<Lang>("pl");
-  const [hash, setHash] = useState(location.hash);
+  /* A section anchor left in the address (#/#projekty after a menu click) must not make a fresh visit
+     skip the hero: drop it on first load and start at the top. Clicks inside the page still scroll. */
+  const [hash, setHash] = useState(() => {
+    if (!/^#\/#/.test(location.hash)) return location.hash;
+    history.replaceState(null, "", location.pathname + location.search);
+    return "";
+  });
   useEffect(() => { const on = () => setHash(location.hash); addEventListener("hashchange", on); return () => removeEventListener("hashchange", on); }, []);
   useEffect(() => { document.documentElement.lang = lang; document.title = `${copy.name} – ${copy.hero.role[lang]}`; }, [lang]);
   const { slug, anchor } = parse(hash);
