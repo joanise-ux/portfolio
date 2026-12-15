@@ -15,7 +15,7 @@ const TBD = "[do uzupełnienia]";
 export const projects: Project[] = [
   { slug: "suoh", name: "SUOH", year: "2026", cat: ["ident", "www"], desc: { pl: "Marka i sklep z ręcznie robionymi torebkami.", en: "Brand and shop for handmade bags." } },
   { slug: "muro-coffee", name: "Muro Coffee", year: TBD, cat: ["ident", "social"], desc: { pl: "Identyfikacja i social media dla kawiarni. Projekt koncepcyjny.", en: "Identity and social media for a café. Concept project." } },
-  { slug: "ume", name: "UME", year: "2026", cat: ["app"], desc: { pl: "Prywatny fotodziennik.", en: "A private photo diary." } },
+  { slug: "ume", name: "UME", year: "2026", cat: ["app"], image: `${import.meta.env.BASE_URL}ume/um-hero.jpg`, desc: { pl: "Prywatny fotodziennik.", en: "A private photo diary." } },
   { slug: "danika", name: "Danika", year: "2025", cat: ["www"], desc: { pl: "Sklep internetowy z ubraniami.", en: "Online clothing shop." } },
   { slug: "kancelaria", name: "Kancelaria prawna", year: "2024", cat: ["ident"], desc: { pl: "Logo i papeteria dla prawnika.", en: "Logo and stationery for a lawyer." } },
   { slug: "nieruchomosci", name: "Nieruchomości", year: "2026", cat: ["www"], desc: { pl: "Koncept strony luksusowego biura nieruchomości.", en: "Website concept for a luxury real estate agency." } },
