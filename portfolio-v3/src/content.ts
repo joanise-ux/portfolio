@@ -9,13 +9,15 @@ export const slots = {
 
 export type Project = {
   slug: string; cat: Cat[]; year: string; image?: string; covers?: Record<string, string>;
+  /* a looping clip shown on the card instead of the image */
+  video?: { src: string; poster: string };
   name: string; desc: { pl: string; en: string };
 };
 const TBD = "[do uzupełnienia]";
 export const projects: Project[] = [
   { slug: "suoh", name: "SUOH", year: "2026", cat: ["ident", "www"], desc: { pl: "Marka i sklep z ręcznie robionymi torebkami.", en: "Brand and shop for handmade bags." } },
   { slug: "muro-coffee", name: "Muro Coffee", year: TBD, cat: ["ident", "social"], desc: { pl: "Identyfikacja i social media dla kawiarni. Projekt koncepcyjny.", en: "Identity and social media for a café. Concept project." } },
-  { slug: "ume", name: "UME", year: "2026", cat: ["app"], image: `${import.meta.env.BASE_URL}ume/um-hero.jpg`, desc: { pl: "Prywatny fotodziennik.", en: "A private photo diary." } },
+  { slug: "ume", name: "UME", year: "2026", cat: ["app"], image: `${import.meta.env.BASE_URL}ume/um-hero.jpg`, video: { src: `${import.meta.env.BASE_URL}ume/um-logo.mp4`, poster: `${import.meta.env.BASE_URL}ume/um-logo-poster.jpg` }, desc: { pl: "Prywatny fotodziennik.", en: "A private photo diary." } },
   { slug: "danika", name: "DANIKA", year: "2025", cat: ["www"], image: `${import.meta.env.BASE_URL}danika/dk-hero.jpg`, desc: { pl: "Polska marka z haftem ludowym na ubraniach na co dzień.", en: "A Polish brand putting folk embroidery on everyday clothes." } },
   { slug: "kancelaria", name: "Kancelaria prawna", year: "2024", cat: ["ident"], desc: { pl: "Logo i papeteria dla prawnika.", en: "Logo and stationery for a lawyer." } },
   { slug: "nieruchomosci", name: "Nieruchomości", year: "2026", cat: ["www"], desc: { pl: "Koncept strony luksusowego biura nieruchomości.", en: "Website concept for a luxury real estate agency." } },
