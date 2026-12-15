@@ -14,9 +14,11 @@ export default function ProjectCard({ p, index, order = 0, lang }: { p: Project;
           <p className="mt-1 text-xs leading-[1.6] text-mute">{p.desc[lang]}</p>
         </div>
       </header>
-      <div className="card-img zoom overflow-hidden border bl">
+      {/* the cover is a link of its own: it lifts on hover and would otherwise sit above the title link's overlay */}
+      <a href={href} tabIndex={-1} className="card-img zoom relative block overflow-hidden border bl">
         <GraphicSlot src={p.image} alt={`${p.name} – ${copy.projects.cover[lang]}`} label={p.name} className="w-full h-[264px] object-cover" />
-      </div>
+        <span aria-hidden className="card-cta label text-ink">{lang === "pl" ? "Zobacz case study" : "View case study"} <span className="text-accent">→</span></span>
+      </a>
       <ul className="flex flex-wrap gap-2">
         {p.cat.map((c) => <li key={c} className="chip">{copy.projects.cats[c][lang]}</li>)}
       </ul>
