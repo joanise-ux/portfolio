@@ -55,7 +55,6 @@ function Hero({ lang }: { lang: Lang }) {
             <p className="absolute left-[5.25%] top-[91.3%] font-script text-accent text-[48px] leading-none whitespace-nowrap z-[4]" aria-hidden>{copy.name}</p>
           </div>
         </div>
-        <Flower size={380} rotate={24} className="absolute left-[calc(50%+551px)] top-[63.5%] z-[4]" />
       </div>
 
       {/* ---------- phone (Figma: Hero, 390 × 626) ---------- */}
@@ -145,6 +144,7 @@ function ProcessTools({ lang }: { lang: Lang }) {
         <div className="relative w-[58.2%] min-h-[482px] border-r bl p-6">
           <h2 className={head}>{t.process[lang]} <Star /></h2>
           <div className="mt-6"><Steps lang={lang} /></div>
+          <img src={fig("process-curve-desktop.svg")} alt="" aria-hidden width={473} height={384} className="absolute left-[224px] top-[98px] pointer-events-none" />
           <Flower size={179} rotate={-70} className="absolute left-[58.9%] top-[161px]" style={{ opacity: 0.79 }} />
           <Note lang={lang} className="absolute right-5 top-[338px]" />
         </div>
