@@ -93,3 +93,6 @@ html, body { background: #0e0b0b; }
   html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   section[id], main section { scroll-margin-top: 116px; }
 }
+
+/* case study: a gap still to be filled ({{…}} in cases/ume.ts) */
+mark.todo { background: rgba(196,106,106,.14); color: #e3c7b1; border: 1px dashed #c46a6a; padding: 0 6px; border-radius: 3px; font-family: var(--font-sans); font-size: .85em; font-style: normal; }

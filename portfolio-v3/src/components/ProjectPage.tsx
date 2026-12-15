@@ -1,6 +1,8 @@
 import { copy, projects, type Lang } from "../content";
 import GraphicSlot from "./GraphicSlot";
+import UmeCase from "./UmeCase";
 export default function ProjectPage({ slug, lang }: { slug: string; lang: Lang }) {
+  if (slug === "ume") return <UmeCase lang={lang} />;
   const i = projects.findIndex((p) => p.slug === slug);
   const p = projects[i];
   if (!p) return <div className="p-10"><a href="#/" className="pill">{copy.projects.back[lang]}</a></div>;
