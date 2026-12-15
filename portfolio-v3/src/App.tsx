@@ -197,8 +197,8 @@ function About({ lang }: { lang: Lang }) {
         </div>
         <dl className="md:w-[25%]">
           {a.facts.map((f, i) => (
-            <div key={i} className={`px-5 md:px-6 py-4 flex items-center gap-4 ${i ? "border-t bl" : ""}`}>
-              <dt className="font-serif text-[40px] leading-none w-20 shrink-0">{f.n}</dt>
+            <div key={i} className={`fact px-5 md:px-6 py-4 flex items-center gap-4 ${i ? "border-t bl" : ""}`}>
+              <dt className="fact-num font-serif text-[40px] leading-none w-20 shrink-0">{f.n}</dt>
               <dd className="label text-mute md:w-[150px]">{f.c[lang]}</dd>
             </div>
           ))}
