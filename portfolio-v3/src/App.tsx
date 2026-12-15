@@ -35,7 +35,6 @@ function Hero({ lang }: { lang: Lang }) {
       {/* ---------- desktop (Figma: Hero, 1440 × 836) ---------- */}
       <div className="max-md:hidden relative h-[clamp(640px,58vw,836px)]">
         <div className="glow absolute left-1/2 top-[-40px] -translate-x-1/2 size-[1000px]" aria-hidden />
-        <Flower size={456} rotate={140} className="absolute top-[102px] left-[calc(50%+258px)]" style={{ opacity: 0.13, filter: "none" }} />
         <div className={`${frame} relative h-full`}>
           <div className="relative h-full">
             <div className="flex justify-between label text-mute pt-6 relative z-[1]">
@@ -55,7 +54,7 @@ function Hero({ lang }: { lang: Lang }) {
             <div className="absolute left-[76.7%] bottom-[53px] z-[4]">{loc}</div>
           </div>
         </div>
-        <Flower size={380} rotate={24} className="absolute right-[-211px] top-[63.5%] z-[4]" />
+        <Flower size={380} rotate={24} className="absolute left-[calc(50%+551px)] top-[63.5%] z-[4]" />
       </div>
 
       {/* ---------- phone (Figma: Hero, 390 × 626) ---------- */}
@@ -217,8 +216,12 @@ function Contact({ lang }: { lang: Lang }) {
         <li className={row}><Icon f="pin" />{copy.hero.loc[lang]}</li>
       </ul>
       <div className="relative md:w-[200px] h-[288px] md:h-auto md:min-h-[210px] md:border-l bl overflow-hidden">
-        <img src={slots.hero.src} alt="" className="absolute inset-0 h-full w-full object-contain object-bottom grayscale md:z-[1]" />
-        <Flower size={300} rotate={22} className="absolute right-[-110px] top-[20px] md:right-[-90px] md:top-[-40px]" style={{ opacity: 0.25 }} />
+        <img src={slots.hero.src} alt="" className="absolute inset-0 h-full w-full object-contain object-bottom grayscale md:z-[6]" />
+        {/* Figma: Kwiat – kontakt, kept behind the photo */}
+        <div aria-hidden className="max-md:hidden absolute inset-0 overflow-hidden opacity-[0.25]">
+          <img src={`${import.meta.env.BASE_URL}flower.webp`} alt="" className="absolute max-w-none" style={{ left: "54.37%", top: "-80.89%", width: "359.81%", height: "278.92%" }} />
+        </div>
+        <Flower size={300} rotate={22} className="md:hidden absolute right-[-110px] top-[20px]" style={{ opacity: 0.25 }} />
       </div>
     </section>
   );
@@ -227,6 +230,31 @@ function Contact({ lang }: { lang: Lang }) {
 function parse(h: string) {
   const m = h.match(/^#\/projekt\/(.+)$/);
   return { slug: m?.[1] ?? null, anchor: h.match(/^#\/#(.+)$/)?.[1] ?? null };
+}
+
+/* Faint flowers laid over the page, at the positions of the Figma frame "Desktop – 1440"
+   (x from the frame's left edge, y from the bottom of the 64 px navigation). Desktop only. */
+const flowerSrc = `${import.meta.env.BASE_URL}flower.webp`;
+type DecoProps = { x: number; y: number; w: number; h: number; rotate: number; iw: number; ih: number; opacity: number };
+function Deco({ x, y, w, h, rotate, iw, ih, opacity }: DecoProps) {
+  return (
+    <div className="absolute flex items-center justify-center" style={{ left: x, top: y - 64, width: w, height: h }}>
+      <div className="relative" style={{ transform: `rotate(${rotate}deg)`, width: iw, height: ih }}>
+        <img src={flowerSrc} alt="" className="absolute inset-0 size-full max-w-none object-cover" style={{ opacity }} />
+      </div>
+    </div>
+  );
+}
+function Decor() {
+  return (
+    <div aria-hidden className="max-md:hidden pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+      <div className="absolute top-0 bottom-0 left-1/2 w-[1440px] ml-[-720px]">
+        <Deco x={882} y={75 + 64} w={642.597} h={643.943} rotate={140} iw={451.138} ih={462.058} opacity={0.13} />
+        <Deco x={46} y={1593} w={642.597} h={643.943} rotate={140} iw={451.138} ih={462.058} opacity={0.13} />
+        <Deco x={665.69} y={1919.1} w={615.224} h={619.741} rotate={27.99} iw={451.138} ih={462.058} opacity={0.09} />
+      </div>
+    </div>
+  );
 }
 
 export default function App() {
@@ -248,11 +276,6 @@ export default function App() {
           <Projects lang={lang} />
           <ProcessTools lang={lang} />
           <About lang={lang} />
-          {/* faint flowers over the panels (Figma: Kwiat – narzędzia), desktop only */}
-          <div className="max-md:hidden pointer-events-none absolute inset-0" aria-hidden>
-            <Flower size={226} rotate={-90} className="absolute left-[-48px] top-[211px]" style={{ opacity: 0.13, filter: "none" }} />
-            <Flower size={456} rotate={140} className="absolute left-[19px] top-[787px]" style={{ opacity: 0.13, filter: "none" }} />
-          </div>
         </div>
       </div>
     </main>
@@ -262,16 +285,14 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[70] focus:bg-bg focus:p-3">Skip to content</a>
       <div className="grain" aria-hidden />
       <Nav lang={lang} setLang={setLang} />
+      <div className="relative">
       {body}
       <footer className={`${frame} relative pb-8 md:pb-10`}>
         <Contact lang={lang} />
         <p className="bg-wine label text-ink text-center py-4 flex items-center justify-center gap-3">{copy.contact.thanks[lang]} <Star /></p>
-        {!slug && (
-          <div aria-hidden className="max-md:hidden pointer-events-none absolute inset-x-0 top-[-400px] bottom-0 overflow-hidden">
-            <Flower size={456} rotate={28} className="absolute left-[calc(50%-375px)] top-[215px]" style={{ opacity: 0.09, filter: "none" }} />
-          </div>
-        )}
       </footer>
+      {!slug && <Decor />}
+      </div>
     </>
   );
 }
