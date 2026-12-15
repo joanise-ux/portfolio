@@ -31,6 +31,20 @@ const CurveMobile = ({ className = "" }: { className?: string }) => (
   </svg>
 );
 
+/* Hero tagline: the words rise in one after another (.word in index.css), after the big word and the portrait */
+function Words({ text, start = 0.75 }: { text: string; start?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i}>
+          {i > 0 && " "}
+          <span className="word" style={{ animationDelay: `${(start + i * 0.08).toFixed(2)}s` }}>{w}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
 /* mobile hero is drawn at 390 px wide and scales with the screen */
 const m = (px: number) => `${(px / 3.9).toFixed(3)}vw`;
 
@@ -60,7 +74,7 @@ function Hero({ lang }: { lang: Lang }) {
             <div className="absolute left-1/2 -translate-x-1/2 bottom-0 h-[90.3%] aspect-[588/755] z-[2] fade-up-2">{portrait}</div>
             <div className="absolute inset-x-[-40px] bottom-0 h-[130px] bg-gradient-to-b from-transparent to-bg z-[3]" aria-hidden />
             <div className="absolute left-[5.6%] top-[64.1%] w-[330px] flex flex-col gap-6 z-[4]">
-              <p className="font-sans uppercase text-[26px] leading-[1.35] tracking-[0.06em]">{h.tagline[lang]}</p>
+              <p key={lang} className="font-sans uppercase text-[26px] leading-[1.35] tracking-[0.06em]"><Words text={h.tagline[lang]} /></p>
               <a href="#/#projekty" className="pill gap-3 self-start">{h.cta[lang]} <Star /></a>
             </div>
             <p className="absolute left-[76.7%] top-[71.65%] w-[260px] text-sm leading-[1.6] text-mute z-[4]">{h.bio[lang]}</p>
@@ -84,7 +98,7 @@ function Hero({ lang }: { lang: Lang }) {
         <p className="absolute text-sm leading-[1.6] text-mute" style={{ left: m(25), top: m(318), width: m(158) }}>{h.bio[lang]}</p>
         <Flower size={274} rotate={24} parallax={0.06} className="absolute" style={{ left: m(239), top: m(211), width: m(274), height: m(274), opacity: 0.67 }} />
         <p className="absolute font-script text-accent leading-none whitespace-nowrap" style={{ left: m(15), top: m(462), fontSize: m(38) }} aria-hidden>{copy.name}</p>
-        <p className="absolute font-sans uppercase leading-[1.35] tracking-[0.06em]" style={{ left: m(16), right: m(16), top: m(517), fontSize: m(20) }}>{h.tagline[lang]}</p>
+        <p className="absolute font-sans uppercase leading-[1.35] tracking-[0.06em]" style={{ left: m(16), right: m(16), top: m(517), fontSize: m(20) }} key={lang}><Words text={h.tagline[lang]} /></p>
       </div>
     </section>
   );
