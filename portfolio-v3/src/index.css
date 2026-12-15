@@ -47,6 +47,8 @@
 @keyframes up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .fade-up { animation: up .6s ease-out both; }
 .fade-up-2 { animation: up .5s .45s ease-out both; }
+@keyframes word-in { from { opacity: 0; transform: translateY(.55em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.word { display: inline-block; animation: word-in .7s cubic-bezier(.2,.7,.2,1) both; }
 .zoom img, .zoom .ph { transition: transform .5s; }
 
 /* scroll reveal (see motion.ts); --d staggers siblings */
@@ -81,7 +83,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-up, .fade-up-2 { animation: none; }
+  .fade-up, .fade-up-2, .word { animation: none; }
   .zoom img, .zoom .ph { transition: none; }
   .zoom:hover img, .zoom:hover .ph, .group:hover .zoom img, .group:hover .zoom .ph { transform: none; }
   .reveal { opacity: 1; translate: none; transition: none; }
