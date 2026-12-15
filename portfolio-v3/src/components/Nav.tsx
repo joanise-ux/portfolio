@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { copy, type Lang } from "../content";
 
-const links = [["o-mnie", "about"], ["projekty", "projects"], ["kontakt", "contact"]] as const;
+const links = [["projekty", "projects"], ["o-mnie", "about"], ["kontakt", "contact"]] as const;
 
 export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) => void }) {
   const n = copy.nav;
@@ -40,7 +40,7 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
   const logo = "font-serif text-xl md:text-2xl whitespace-nowrap";
 
   return (
-    <header className="sticky top-0 z-50 bg-bg border-b bl pt-14 pb-4 md:py-0">
+    <header className="sticky top-0 z-50 bg-bg/85 backdrop-blur-md border-b bl py-2 md:py-0">
       <nav aria-label="Main" className={rowCls}>
         <a href="#/" className={logo}>{copy.name}</a>
         <ul className="hidden md:flex items-center gap-7 label">
@@ -54,7 +54,7 @@ export default function Nav({ lang, setLang }: { lang: Lang; setLang: (l: Lang) 
         </button>
       </nav>
       {open && (
-        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="md:hidden fixed inset-0 z-[100] bg-bg flex flex-col pt-14 pb-8">
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="md:hidden fixed inset-0 z-[100] bg-bg flex flex-col pt-2 pb-8">
           <div className={rowCls}>
             <a href="#/" className={logo} onClick={() => setOpen(false)}>{copy.name}</a>
             <button className="label min-h-11 pl-4 -mr-1" onClick={() => setOpen(false)} autoFocus>{lang === "pl" ? "Zamknij" : "Close"}</button>

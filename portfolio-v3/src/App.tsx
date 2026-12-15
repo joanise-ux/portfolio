@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowRight, Globe, Mail, MapPin } from "lucide-react";
 import { copy, projects, slots, type Lang } from "./content";
 import Nav from "./components/Nav";
 import GraphicSlot from "./components/GraphicSlot";
 import ToolTile from "./components/ToolTile";
-import CategoryFilter from "./components/CategoryFilter";
-import ProjectRow from "./components/ProjectRow";
+import ProjectCard from "./components/ProjectCard";
 import ProjectPage from "./components/ProjectPage";
 
 function Rich({ s }: { s: string }) {
   return <>{s.split("**").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : <span key={i}>{part}</span>))}</>;
 }
-const wrap = "mx-auto max-w-[1440px]";
+/* the framed column every section after the hero sits in */
+const frame = "mx-auto max-w-[1280px] px-4 md:px-10";
+const Star = () => <span aria-hidden className="text-accent">✦</span>;
+const head = "label text-ink flex items-center gap-3";
 
 function Hero({ lang }: { lang: Lang }) {
   const g = useRef<HTMLDivElement>(null);
@@ -21,80 +24,43 @@ function Hero({ lang }: { lang: Lang }) {
     return () => removeEventListener("scroll", on);
   }, []);
   const h = copy.hero;
+  const tagline = <p className="font-sans uppercase font-light text-xl md:text-[26px] leading-[1.35] tracking-[0.06em] max-w-[19ch]">{h.tagline[lang]}</p>;
+  const cta = <a href="#/#projekty" className="pill gap-3 self-start">{h.cta[lang]} <Star /></a>;
+  const sign = <p className="font-script text-accent text-4xl md:text-5xl leading-none pl-2" aria-hidden>{copy.name}</p>;
+  const bio = <p className="text-sm text-mute leading-relaxed max-w-[30ch]">{h.bio[lang]}</p>;
+  const loc = (
+    <div className="flex items-center gap-4">
+      <p className="label text-mute text-right leading-loose">{h.loc[lang]}</p>
+      <span className="size-12 rounded-full border border-ink/40 flex items-center justify-center"><Globe size={22} strokeWidth={1.2} aria-hidden /></span>
+    </div>
+  );
   return (
-    <section className="relative h-[calc(106.25vw+16px)] md:h-[calc(100svh-64px)] md:min-h-[560px] overflow-clip">
-      <div className="glow absolute left-1/2 bottom-0 z-0 aspect-square md:h-[110%] md:top-[55%] md:bottom-auto md:-translate-y-1/2 max-md:h-auto max-md:w-[130vw] -translate-x-1/2 max-md:translate-y-[5%]" style={{ background: "radial-gradient(closest-side, rgba(96,21,21,.85), rgba(96,21,21,.35) 60%, transparent)" }} aria-hidden />
-      <div className={`${wrap} relative h-full px-5 md:px-10 pt-6 flex flex-col`}>
-        <h1 className="fade-up w-full relative z-[1]">
-          <span className="word" style={{ fontSize: "min(20.5vw, 290px)" }} aria-label={h.word[lang]}>{h.word[lang]}</span>
+    <section className="relative overflow-clip md:h-[calc(100svh-64px)] md:min-h-[640px] md:max-h-[980px]">
+      <div className="glow absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 aspect-square w-[140vw] md:w-auto md:h-[120%] z-0" aria-hidden />
+      <div className={`${frame} relative h-full pt-5 md:pt-6 flex flex-col`}>
+        <div className="flex justify-between label text-mute relative z-[1]">
+          <span>{h.role[lang]}</span><span>{h.corner[lang]}</span>
+        </div>
+        <h1 className="fade-up w-full relative z-[1] mt-3">
+          <span className="word" style={{ fontSize: "min(20vw, 270px)" }} aria-label={h.word[lang]}>{h.word[lang]}</span>
         </h1>
-        <div className="absolute left-1/2 bottom-0 z-[2] -translate-x-1/2 aspect-[1790/2240] w-[85vw] md:w-auto md:h-[102.5%] max-md:[mask-image:linear-gradient(to_bottom,#000_80%,transparent)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,#000_80%,transparent)] fade-up-2">
+
+        {/* portrait: under the word on phones, anchored to the bottom on wider screens */}
+        <div className="relative z-[2] mx-auto -mt-[16vw] w-[78vw] aspect-[1790/2240] fade-up-2 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] md:[mask-image:linear-gradient(to_bottom,#000_88%,transparent)] md:absolute md:left-1/2 md:bottom-0 md:mt-0 md:w-auto md:h-[88%] md:-translate-x-1/2">
           <div ref={g} className="h-full w-full">
-            <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full" />
+            <GraphicSlot src={slots.hero.src} alt={slots.hero.alt[lang]} label="grafika 1" className="block h-full w-full object-contain object-bottom" />
           </div>
         </div>
-        <div className="mt-auto pb-5 md:pb-8 flex flex-wrap items-end justify-between gap-6 relative z-[4]">
-          <div className="flex flex-col items-start gap-4">
-            <p className="label">{h.role[lang]}</p>
-            <a href="#/#projekty" className="pill">{h.cta[lang]}</a>
-          </div>
-          <p className="label text-mute">{h.loc[lang]}</p>
-        </div>
-      </div>
-      <div className="max-md:hidden absolute inset-x-0 bottom-0 z-[3] h-[15%] pointer-events-none" style={{ background: "linear-gradient(to bottom, rgba(14,11,11,0), #0E0B0B)" }} aria-hidden />
-    </section>
-  );
-}
 
-function About({ lang }: { lang: Lang }) {
-  const a = copy.about;
-  return (
-    <section id="o-mnie" className="border-t bl">
-      <h2 className="sr-only">{a.title[lang]}</h2>
-      <div className={`${wrap} grid md:grid-cols-12`}>
-        <div className="md:col-span-3 p-5 md:p-10 md:border-r bl"><GraphicSlot src={slots.about.src} alt={slots.about.alt[lang]} label="grafika 2" className="w-full aspect-[4/5] object-cover" /></div>
-        <p className="md:col-span-5 p-5 md:p-10 md:border-r bl font-serif text-4xl md:text-6xl leading-[1.05] border-t md:border-t-0 bl"><Rich s={a.headline[lang]} /></p>
-        <div className="md:col-span-4 p-5 md:p-10 space-y-5 text-mute border-t md:border-t-0 bl">
-          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-lg" : ""}>{p[lang]}</p>)}
+        {/* phone: text stacked under the portrait */}
+        <div className="md:hidden relative z-[3] -mt-10 pb-10 flex flex-col gap-6">
+          {tagline}{cta}{sign}{bio}{loc}
         </div>
-      </div>
-      <dl className="border-t bl">
-        <div className={`${wrap} grid md:grid-cols-3`}>
-          {a.facts.map((f, i) => (
-            <div key={i} className={`p-5 md:p-10 ${i ? "border-t md:border-t-0 md:border-l bl" : ""}`}>
-              <dt className="font-serif text-7xl md:text-8xl leading-none">{f.n}</dt>
-              <dd className="label text-mute mt-4">{f.c[lang]}</dd>
-            </div>
-          ))}
-        </div>
-      </dl>
-    </section>
-  );
-}
 
-function Tools({ lang }: { lang: Lang }) {
-  const t = copy.tools;
-  const h = "font-sans uppercase text-base tracking-[0.18em] text-ink";
-  return (
-    <section className="border-t bl" aria-label={t.title[lang]}>
-      <div className={`${wrap} grid md:grid-cols-2 border-y-0`}>
-        <div className="p-5 sm:p-12 md:border-r bl flex flex-col">
-          <h2 className={h}>{t.process[lang]}</h2>
-          <ol className="mt-8 flex flex-1 flex-col justify-between gap-7">
-            {t.steps.map((s) => (
-              <li key={s.n} className="flex gap-6">
-                <span className="font-serif text-[32px] leading-none text-mute w-10 shrink-0">{s.n}</span>
-                <div>
-                  <h3 className="font-sans uppercase text-sm text-ink tracking-[0.08em]">{s.h[lang]}</h3>
-                  <p className="mt-1 text-sm text-mute">{s.d[lang]}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="p-5 sm:p-12 border-t md:border-t-0 bl">
-          <h2 className={h}>{t.title[lang]}</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-3">{t.items.map((x) => <ToolTile key={x} name={x} />)}</ul>
+        {/* desktop: text either side of the portrait */}
+        <div className="max-md:hidden absolute inset-x-10 bottom-10 top-[48%] z-[3] flex justify-between pointer-events-none">
+          <div className="flex flex-col justify-between gap-6 pointer-events-auto">{tagline}<div className="flex flex-col gap-8">{cta}{sign}</div></div>
+          <div className="flex flex-col justify-between items-end gap-6 pt-1 pointer-events-auto">{bio}{loc}</div>
         </div>
       </div>
     </section>
@@ -102,29 +68,115 @@ function Tools({ lang }: { lang: Lang }) {
 }
 
 function Projects({ lang }: { lang: Lang }) {
+  const c = copy.projects;
+  const [all, setAll] = useState(false);
   const [f, setF] = useState("featured");
-  const list = f === "featured" ? projects.slice(0, 3) : projects.filter((p) => p.cat.includes(f as never));
+  const list = !all ? projects.slice(0, 3) : f === "featured" ? projects : projects.filter((p) => p.cat.includes(f as never));
   return (
-    <section id="projekty" className="border-t bl">
-      <div className={`${wrap} px-5 md:px-10 py-14 md:py-20`}>
-        <h2 className="text-6xl md:text-8xl mb-10">{copy.projects.title[lang]}</h2>
-        <CategoryFilter lang={lang} value={f} onChange={setF} />
+    <section id="projekty" className="panel">
+      <div className="px-5 md:px-6 py-5 flex flex-wrap items-center justify-between gap-4 border-b bl">
+        <h2 className={head}>{all ? c.title[lang] : c.selected[lang]} <Star /></h2>
+        <button onClick={() => { setAll(!all); setF("featured"); }} className="label text-mute hover:text-ink flex items-center gap-3">
+          {all ? c.less[lang] : c.all[lang]} <ArrowRight size={18} strokeWidth={1.2} aria-hidden />
+        </button>
       </div>
-      <div className="border-b bl">{list.map((p, i) => <ProjectRow key={p.slug + f} p={p} index={i} lang={lang} />)}</div>
+      {all && (
+        <div role="group" aria-label={c.title[lang]} className="px-5 md:px-6 py-4 flex flex-wrap gap-2 border-b bl">
+          {c.filters.map((x) => (
+            <button key={x.id} onClick={() => setF(x.id)} aria-pressed={f === x.id} className={`chip ${f === x.id ? "chip-on" : "hover:text-ink"}`}>
+              {x.id === "featured" ? (lang === "pl" ? "Wszystkie" : "All") : x.l[lang]}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="grid md:grid-cols-3 -mb-px md:-mr-px">
+        {list.map((p) => <ProjectCard key={p.slug} p={p} index={projects.indexOf(p)} lang={lang} />)}
+      </div>
+    </section>
+  );
+}
+
+function ProcessTools({ lang }: { lang: Lang }) {
+  const t = copy.tools;
+  return (
+    <section className="panel grid md:grid-cols-12" aria-label={`${t.process[lang]}, ${t.title[lang]}`}>
+      <div className="md:col-span-7 relative p-5 md:p-6 md:border-r bl overflow-hidden">
+        <h2 className={head}>{t.process[lang]} <Star /></h2>
+        <div className="mt-6 grid sm:grid-cols-[1fr_auto] gap-8 items-center">
+          <ol className="flex flex-col gap-5">
+            {t.steps.map((s) => (
+              <li key={s.n} className="flex gap-5">
+                <span className="font-serif text-3xl leading-none text-mute w-9 shrink-0">{s.n}</span>
+                <div>
+                  <h3 className="font-sans uppercase text-sm text-ink tracking-[0.08em]">{s.h[lang]}</h3>
+                  <p className="mt-1 text-xs text-mute max-w-[28ch]">{s.d[lang]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="relative size-56 md:size-64 rounded-full border bl flex flex-col items-center justify-center text-center p-10 max-sm:mx-auto" aria-hidden>
+            <span className="absolute inset-4 rounded-full glow-soft" />
+            <span className="relative text-accent text-3xl">✦</span>
+            <p className="relative mt-4 font-serif italic text-2xl leading-tight text-ink/90">{t.note[lang]}</p>
+          </div>
+        </div>
+      </div>
+      <div className="md:col-span-5 p-5 md:p-6 border-t md:border-t-0 bl flex flex-col">
+        <h2 className={head}>{t.title[lang]} <Star /></h2>
+        <ul className="mt-6 grid grid-cols-2 gap-2">{t.items.map((x) => <ToolTile key={x} name={x} />)}</ul>
+        <p className="label text-mute mt-5">{t.more[lang]}</p>
+      </div>
+    </section>
+  );
+}
+
+function About({ lang }: { lang: Lang }) {
+  const a = copy.about;
+  return (
+    <section id="o-mnie" className="panel">
+      <div className="px-5 md:px-6 py-5 border-b bl"><h2 className={head}>{a.title[lang]} <Star /></h2></div>
+      <div className="grid md:grid-cols-12">
+        <p className="md:col-span-5 p-5 md:p-6 md:border-r bl font-serif text-4xl md:text-5xl leading-[1.05]"><Rich s={a.headline[lang]} /></p>
+        <div className="md:col-span-4 p-5 md:p-6 md:border-r bl space-y-4 text-sm text-mute border-t md:border-t-0">
+          {a.text.map((p, i) => <p key={i} className={i === 0 ? "text-ink text-base" : ""}>{p[lang]}</p>)}
+        </div>
+        <dl className="md:col-span-3 border-t md:border-t-0 bl">
+          {a.facts.map((f, i) => (
+            <div key={i} className={`px-5 md:px-6 py-4 flex items-baseline gap-4 ${i ? "border-t bl" : ""}`}>
+              <dt className="font-serif text-4xl leading-none w-20 shrink-0">{f.n}</dt>
+              <dd className="label text-mute">{f.c[lang]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
 
 function Contact({ lang }: { lang: Lang }) {
   const c = copy.contact;
+  const row = "flex items-center gap-4 text-xs uppercase tracking-[0.1em] text-mute hover:text-ink";
+  const ic = { size: 18, strokeWidth: 1.2, "aria-hidden": true } as const;
   return (
-    <section id="kontakt" className="bg-wine text-ink" aria-labelledby="kont">
-      <div className={`${wrap} px-5 md:px-10 py-16 md:py-28`}>
-        <h2 id="kont" className="text-6xl md:text-[10rem] leading-none">{c.title[lang]}</h2>
-        <ul className="mt-12 border-t border-ink/30">
-          <li className="border-b border-ink/30 py-5 flex flex-wrap justify-between gap-2"><span className="label">Email</span><a className="font-serif text-3xl md:text-5xl underline underline-offset-4 break-all" href={`mailto:${c.email}`}>{c.email}</a></li>
-          <li className="border-b border-ink/30 py-5 flex flex-wrap justify-between gap-2"><span className="label">{c.ln}</span><a className="font-serif text-3xl md:text-5xl underline underline-offset-4" href={c.linkedin} target="_blank" rel="noreferrer">{c.ln}</a></li>
-        </ul>
+    <section id="kontakt" className="panel grid md:grid-cols-12" aria-labelledby="kont">
+      <div className="md:col-span-4 p-5 md:p-8 md:border-r bl flex flex-col justify-center">
+        <h2 id="kont" className="font-sans uppercase font-light text-2xl md:text-[28px] leading-tight tracking-[0.06em]">
+          {c.lead[lang]}
+          <span className="block font-script normal-case tracking-normal text-accent text-6xl md:text-7xl mt-2 font-normal">{c.script[lang]}</span>
+        </h2>
+      </div>
+      <div className="md:col-span-3 p-5 md:p-8 md:border-r bl border-t md:border-t-0 flex flex-col justify-center gap-4">
+        <p className="font-sans uppercase text-sm tracking-[0.08em]">{c.open[lang]}</p>
+        <p className="text-xs text-mute leading-relaxed">{c.text[lang]}</p>
+        <a href={`mailto:${c.email}`} className="pill gap-3 self-start mt-2">{c.send[lang]} <Star /></a>
+      </div>
+      <ul className="md:col-span-3 p-5 md:p-8 border-t md:border-t-0 bl flex flex-col justify-center gap-5">
+        <li><a className={`${row} normal-case tracking-normal text-sm break-all`} href={`mailto:${c.email}`}><Mail {...ic} />{c.email}</a></li>
+        <li><a className={row} href={c.linkedin} target="_blank" rel="noreferrer"><span aria-hidden className="size-[18px] border border-current flex items-center justify-center text-[9px] font-semibold normal-case">in</span>{c.ln}</a></li>
+        <li className={row}><MapPin {...ic} />{copy.hero.loc[lang]}</li>
+      </ul>
+      <div className="md:col-span-2 border-t md:border-t-0 md:border-l bl overflow-hidden max-md:h-72">
+        <img src={slots.hero.src} alt="" className="h-full w-full object-cover object-top grayscale contrast-110" />
       </div>
     </section>
   );
@@ -147,7 +199,14 @@ export default function App() {
     else scrollTo(0, 0);
   }, [slug, anchor]);
   const body: ReactNode = slug ? <ProjectPage slug={slug} lang={lang} /> : (
-    <main id="main"><Hero lang={lang} /><About lang={lang} /><Tools lang={lang} /><Projects lang={lang} /></main>
+    <main id="main">
+      <Hero lang={lang} />
+      <div className={`${frame} pb-0`}>
+        <Projects lang={lang} />
+        <ProcessTools lang={lang} />
+        <About lang={lang} />
+      </div>
+    </main>
   );
   return (
     <>
@@ -155,7 +214,10 @@ export default function App() {
       <div className="grain" aria-hidden />
       <Nav lang={lang} setLang={setLang} />
       {body}
-      <Contact lang={lang} />
+      <footer className={frame}>
+        <Contact lang={lang} />
+        <p className="bg-wine label text-ink text-center py-4 flex items-center justify-center gap-3">{copy.contact.thanks[lang]} <Star /></p>
+      </footer>
     </>
   );
 }

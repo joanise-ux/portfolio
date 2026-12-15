@@ -3,11 +3,11 @@ import { Brush, Hash, Scissors, Sparkles } from "lucide-react";
 import { siClaude, siClaudecode, siFigma, siHtml5, siSupabase, siVercel, type SimpleIcon } from "simple-icons";
 
 const si = (i: SimpleIcon) => (
-  <svg viewBox="0 0 24 24" width="24" height="24" fill="#C46A6A" aria-hidden="true"><path d={i.path} /></svg>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="#C46A6A" aria-hidden="true"><path d={i.path} /></svg>
 );
-const lu = { size: 24, color: "#C46A6A", strokeWidth: 1.5, "aria-hidden": true } as const;
+const lu = { size: 18, color: "#C46A6A", strokeWidth: 1.5, "aria-hidden": true } as const;
 const letters = (s: string) => (
-  <span aria-hidden="true" className="flex size-6 items-center justify-center border border-accent font-sans text-[11px] font-light leading-none text-accent">{s}</span>
+  <span aria-hidden="true" className="flex size-[18px] items-center justify-center border border-accent font-sans text-[8px] font-light leading-none text-accent">{s}</span>
 );
 const icons: Record<string, ReactNode> = {
   Figma: si(siFigma),
@@ -25,9 +25,9 @@ const icons: Record<string, ReactNode> = {
 };
 export default function ToolTile({ name }: { name: string }) {
   return (
-    <li className="h-[52px] bg-panel border border-ink/10 hover:border-accent transition-colors flex items-center gap-3 px-4">
-      <span className="shrink-0 flex">{icons[name]}</span>
-      <span className="font-sans uppercase text-xs sm:text-sm tracking-[0.05em] text-ink">{name}</span>
+    <li className="h-[52px] bg-panel border border-ink/10 hover:border-accent transition-colors flex items-center gap-3 px-3">
+      <span className="shrink-0 flex size-8 items-center justify-center rounded-md bg-wine/40">{icons[name]}</span>
+      <span className="font-sans uppercase text-[11px] sm:text-xs tracking-[0.05em] text-ink">{name}</span>
     </li>
   );
 }

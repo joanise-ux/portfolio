@@ -26,7 +26,12 @@ const t = (pl: string, en: string) => ({ pl, en });
 export const copy = {
   nav: { about: t("O mnie", "About"), projects: t("Projekty", "Projects"), contact: t("Kontakt", "Contact"), lang: t("Zmień język", "Change language") },
   name: "Joanna Żuczkowska",
-  hero: { word: t("PORTFOLIO", "PORTFOLIO"), role: t("UI & brand designer", "UI & brand designer"), cta: t("Zobacz projekty", "View projects"), loc: t("Wrocław / zdalnie", "Wrocław / remote") },
+  hero: {
+    word: t("PORTFOLIO", "PORTFOLIO"), role: t("UI & brand designer", "UI & brand designer"), cta: t("Zobacz projekty", "View projects"), loc: t("Wrocław / zdalnie", "Wrocław / remote"),
+    corner: t("Portfolio 2026", "Portfolio 2026"),
+    tagline: t("Projektuję marki, strony i aplikacje, w których pomysł nabiera życia", "I design brands, websites and apps where an idea comes to life"),
+    bio: t("Dobry design to dla mnie coś więcej niż estetyka. Zamieniam pomysły w obrazy, które mają cel.", "Good design is more than aesthetics to me. I turn ideas into images with a purpose."),
+  },
   about: {
     title: t("O mnie", "About me"),
     headline: t("Od **pomysłu** przez markę do **działającej strony.**", "From **idea** through brand to a **working website.**"),
@@ -50,10 +55,13 @@ export const copy = {
       { n: "03", h: t("Projekt", "Design"), d: t("Składam ekrany i materiały marki.", "I assemble screens and brand materials.") },
       { n: "04", h: t("Wdrożenie", "Launch"), d: t("Buduję stronę i sprawdzam ją na telefonie.", "I build the website and test it on a phone.") },
     ],
+    note: t("Przemyślany proces, dopracowany efekt.", "A thoughtful process, a polished result."),
+    more: t("& kolejne narzędzia w drodze", "& more tools on the way"),
     items: ["Figma", "Figma Make", "Illustrator", "Photoshop", "Procreate", "CapCut", "Claude Design", "Claude Code", "HTML / CSS", "Supabase / SQL", "Vercel", "Slack"],
   },
   projects: {
-    title: t("Projekty", "Projects"), view: t("Zobacz projekt →", "View project →"), next: t("Następny projekt", "Next project"),
+    title: t("Projekty", "Projects"), selected: t("Wybrane projekty", "Selected projects"),
+    all: t("Zobacz wszystkie projekty", "View all projects"), less: t("Pokaż wybrane", "Show selected"), view: t("Zobacz projekt →", "View project →"), next: t("Następny projekt", "Next project"),
     back: t("← Wszystkie projekty", "← All projects"), cover: t("Okładka projektu", "Project cover"), grafika: t("grafika", "graphic"),
     filters: [
       { id: "featured", l: t("Wybrane", "Featured") }, { id: "ident", l: t("Identyfikacja wizualna", "Visual identity") },
@@ -64,5 +72,8 @@ export const copy = {
     brief: t("Brief", "Brief"), problem: t("Problem", "Problem"), solution: t("Rozwiązanie", "Solution"), result: t("Efekt", "Result"),
     blocks: { logo: t("Logo", "Logo"), colors: t("Kolory", "Colors"), type: t("Typografia", "Typography"), use: t("Zastosowania", "Applications"), site: t("Strona", "Website") },
   },
-  contact: { title: t("Napisz do mnie", "Write to me"), email: "zuczkowskaj@gmail.com", linkedin: "https://www.linkedin.com/in/joannazuczkowska", ln: "LinkedIn" },
+  contact: {
+    title: t("Napisz do mnie", "Write to me"), lead: t("Stwórzmy razem coś", "Let's create something"), script: t("wyjątkowego", "amazing"),
+    open: t("Masz pomysł na projekt?", "Have a project in mind?"), text: t("Napisz do mnie, a porozmawiamy o tym, jak go zrealizować.", "Write to me and let's talk about how to bring it to life."),
+    send: t("Napisz wiadomość", "Send me a message"), thanks: t("Dziękuję za odwiedziny", "Thank you for visiting"), email: "zuczkowskaj@gmail.com", linkedin: "https://www.linkedin.com/in/joannazuczkowska", ln: "LinkedIn" },
 };
